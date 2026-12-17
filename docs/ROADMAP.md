@@ -87,7 +87,8 @@ three, Wurmple's split). Each stage says how it is reached and links to that Pok
 - **Kind:** feature
 - **Goal:** A spec and plan for the branching evolution view, on the libraries POK-M4.1 decides. Prior art: the
   unmerged `evolution-chain` branch (8 commits, 2023-10 to 2024-01), which has a start on `evolution-chain-view.tsx`
-  and `pokemon-thumb.tsx`.
+  and `pokemon-thumb.tsx`. The 2023 notes also asked to separate the evolution chain's provider from the Pokemon
+  provider.
 - **Depends on:** POK-M4.1
 - **Spec:** —
 - **Plan:** —
