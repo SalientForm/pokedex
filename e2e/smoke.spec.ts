@@ -1,0 +1,66 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { mockPokeApi } from './mock-pokeapi';
+
+const detailTitle = (page: Page) => page.getByText(/^[a-z]+ #\d{4}$/).first();
+
+test.beforeEach(async ({ page }) => {
+  await mockPokeApi(page);
+});
+
+test('opens on the search page once the index has loaded', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/pokedex\/search$/);
+  await expect(page.getByText('Pokédex')).toBeVisible();
+  await expect(page.getByPlaceholder('Enter search text')).toBeVisible();
+});
+
+test('a fuzzy search finds a Pokemon, and its card opens the detail page', async ({ page }) => {
+  await page.goto('/pokedex/search');
+  await page.getByPlaceholder('Enter search text').fill('pikachoo');
+  const card = page.getByText('pikachu', { exact: true });
+  await expect(card).toBeVisible();
+  await card.click();
+  await expect(page).toHaveURL(/\/pokemon\/detail\/25$/);
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await expect(page.getByText('static', { exact: true })).toBeVisible();
+});
+
+test('previous and next move through the index and wrap at both ends', async ({ page }) => {
+  await page.goto('/pokemon/detail/25');
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await page.locator('i.bi-chevron-right').click();
+  await expect(page).toHaveURL(/\/pokemon\/detail\/133$/);
+  await expect(detailTitle(page)).toHaveText('eevee #0133');
+  await page.locator('i.bi-chevron-right').click();
+  await expect(page).toHaveURL(/\/pokemon\/detail\/1$/);
+  await expect(detailTitle(page)).toHaveText('bulbasaur #0001');
+  await page.locator('i.bi-chevron-left').click();
+  await expect(page).toHaveURL(/\/pokemon\/detail\/133$/);
+});
+
+test('viewed Pokemon appear in the history, and a history item opens its Pokemon again', async ({ page }) => {
+  await page.goto('/pokemon/detail/25');
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await page.locator('i.bi-chevron-right').click();
+  await expect(detailTitle(page)).toHaveText('eevee #0133');
+  const history = page.locator('[title="pikachu #0025"]');
+  await expect(history).toHaveCount(1);
+  await history.click();
+  await expect(page).toHaveURL(/\/pokemon\/detail\/25$/);
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+});
+
+test('the header links leave the detail page after its exit animation', async ({ page }) => {
+  await page.goto('/pokemon/detail/1');
+  await expect(detailTitle(page)).toHaveText('bulbasaur #0001');
+  await page.getByRole('button', { name: 'Search' }).click();
+  await expect(page).toHaveURL(/\/pokedex\/search$/);
+  await page.getByRole('button', { name: 'Browse' }).click();
+  await expect(page).toHaveURL(/\/pokemon\/detail\/\d+$/);
+});
+
+test('an unknown path redirects to the search page', async ({ page }) => {
+  await page.goto('/no/such/page');
+  await expect(page).toHaveURL(/\/pokedex\/search$/);
+});
