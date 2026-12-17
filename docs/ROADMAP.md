@@ -11,44 +11,13 @@ prefix `POK` follows the kit's rule for a one-word name (its first three letters
 
 ## Sequence
 
-1. POK-M1.1
-2. POK-M1.2
-3. POK-M2.1
-4. POK-M2.2
-5. POK-M3.1
-6. POK-M4.1
-7. POK-M5.1
-8. POK-M5.2
-9. POK-M6.1
-
-## POK-M1. Up to date and on the hub
-
-The app runs on the current release of every library it uses, on the default stack (Node 24, pnpm, Vite), with no
-regressions, and it is served by the Zirlyn workspace hub from its own port block.
-
-### POK-M1.1 Current libraries and toolchain
-
-- **Status:** in progress
-- **Kind:** migration
-- **Goal:** Every dependency is on its current major. Nx and Cypress are gone, replaced by plain pnpm scripts and
-  Playwright smoke tests. Typecheck, lint, unit tests, build and smoke tests pass, and the owner's UAT finds no
-  regression.
-- **Not in scope:** Swapping one library for another (RTK Query, react-bootstrap and others are POK-M4.1). Fixing
-  defects the upgrade does not cause or expose (POK-M2).
-- **Depends on:** —
-- **Spec:** docs/specs/2026-12-17-current-libraries-design.md
-- **Plan:** docs/plans/2026-12-17-current-libraries-plan.md
-
-### POK-M1.2 Registered with the workspace hub
-
-- **Status:** in progress
-- **Kind:** infrastructure
-- **Goal:** Pokedex has its own port block in the Zirlyn block ledger and a `workspace-hub.json` manifest. Its dev
-  server runs under the hub on that block, reached through Tailscale Serve on the same port.
-- **Not in scope:** A deployed build (POK-M6.1). The workspace's own port is set in the manifest in POK-M3.1.
-- **Depends on:** POK-M1.1
-- **Spec:** docs/specs/2026-12-17-current-libraries-design.md
-- **Plan:** docs/plans/2026-12-17-current-libraries-plan.md
+1. POK-M2.1
+2. POK-M2.2
+3. POK-M3.1
+4. POK-M4.1
+5. POK-M5.1
+6. POK-M5.2
+7. POK-M6.1
 
 ## POK-M2. Audited
 
@@ -152,6 +121,8 @@ Pokedex is deployed for anyone to use, the same way Elegant Passwords is.
 
 | ID | Title | Shipped | Spec / plan |
 | --- | --- | --- | --- |
+| POK-M1.1 | Current libraries and toolchain: pnpm, Node 24, React 19, Redux Toolkit 2, React Router 8, Vite 8, TypeScript 7; Nx and Cypress replaced by plain scripts and Playwright | 2026-12-17 | docs/specs/2026-12-17-current-libraries-design.md |
+| POK-M1.2 | Registered with the workspace hub on block 4310-4319, served on 4310 through Tailscale Serve | 2026-12-17 | docs/plans/2026-12-17-current-libraries-plan.md |
 
 ## Outside the roadmap
 

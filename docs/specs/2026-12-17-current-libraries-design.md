@@ -1,5 +1,6 @@
 ---
-state: draft
+state: implemented
+evidence: Merged to main as 313c619 (2026-12-17): pnpm check passes (20 unit tests, 12 smoke tests); owner's UAT passed on 2026-12-17.
 summary: >
   Bring Pokedex from its 2023 stack (React 18, Redux Toolkit 1, React Router 6, Vite 4, Nx 16, Cypress, npm) to the
   current release of every library on the default stack (Node 24, pnpm 11, Vite 8, TypeScript 7). Drop Nx and the

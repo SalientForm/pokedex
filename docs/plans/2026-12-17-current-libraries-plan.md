@@ -1,5 +1,6 @@
 ---
-state: draft
+state: implemented
+evidence: Merged to main as 313c619 (2026-12-17); owner's UAT passed on 2026-12-17.
 summary: >
   The order of work for POK-M1.1 and POK-M1.2 on branch chore/pok-m1-up-to-date: toolchain first (pnpm, no Nx),
   then the libraries in dependency order with the checks run after each step, then Playwright, then the port block
