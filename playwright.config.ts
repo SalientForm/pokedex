@@ -34,7 +34,8 @@ export default defineConfig({
       timeout: 180_000,
     },
     {
-      command: `pnpm exec vite --host 127.0.0.1 --port ${E2E_PORTS.dev} --strictPort`,
+      // --bypass-lock: Vite 8 refuses a second dev server per checkout, and the hub's (4310) may be serving this one.
+      command: `pnpm exec vite --host 127.0.0.1 --port ${E2E_PORTS.dev} --strictPort --bypass-lock`,
       url: `http://127.0.0.1:${E2E_PORTS.dev}/`,
       reuseExistingServer: false,
       timeout: 60_000,

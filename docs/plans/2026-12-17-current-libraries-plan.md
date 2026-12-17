@@ -54,6 +54,8 @@ What the steps found that the spec did not expect.
 - **Markdown is out of Prettier.** Prettier 3 pads markdown tables. The docs keep the Workspace Wayfinder layout.
 - **The hub reads only the main checkout**, and manifests are ignored globally. So `main` took the port change first
   (`945ea83`, merged into the branch), and the manifest is a local file (spec D9).
+- **Vite 8 locks a checkout to one dev server.** With the hub serving the worktree on 4310, the smoke tests' dev
+  target on 14313 would not start until it was given `--bypass-lock`.
 - **Live check.** The app served by the hub on 4310 against the real PokeAPI: search, Eevee to Vaporeon by next, back
   to search, with no console errors or warnings. The bundle is 562 kB (185 kB gzip), up from 450 kB (148 kB) with React
   19 and motion; Vite warns above 500 kB. Code splitting goes to POK-M2.1.
