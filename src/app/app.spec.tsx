@@ -46,4 +46,11 @@ describe('App', () => {
     expect(dispatch).toHaveBeenCalledWith(pokemonIndexSlice.fetchAllPokemonIndex());
     dispatch.mockRestore();
   });
+
+  it('says when the index could not be loaded, and offers to try again', () => {
+    rootStore.dispatch({ type: 'pokemonIndex/fetchStatus/rejected', error: { message: '503 Service Unavailable' } });
+    defaultRender();
+    expect(screen.getByRole('alert')).toHaveTextContent('could not be loaded from PokeAPI (503 Service Unavailable)');
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
+  });
 });

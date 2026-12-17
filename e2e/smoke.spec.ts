@@ -64,3 +64,29 @@ test('an unknown path redirects to the search page', async ({ page }) => {
   await page.goto('/no/such/page');
   await expect(page).toHaveURL(/\/pokedex\/search$/);
 });
+
+test('a detail id that is not in the index opens the last viewed Pokemon instead', async ({ page }) => {
+  await page.goto('/pokemon/detail/25');
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await page.goto('/pokemon/detail/abc');
+  await expect(page).toHaveURL(/\/pokemon\/detail\/1$/);
+  await expect(page.locator('[title*="NaN"]')).toHaveCount(0);
+});
+
+test('the first visit shows no "Last viewed" Pokemon', async ({ page }) => {
+  await page.goto('/pokedex/search');
+  await expect(page.getByText('(No history available.)')).toBeVisible();
+  await expect(page.getByText('Last viewed')).toHaveCount(0);
+});
+
+test('when PokeAPI is down, the app says so and loads on "Try again"', async ({ page }) => {
+  let down = true;
+  await page.route('https://pokeapi.co/api/v2/pokemon/?*', (route) =>
+    down ? route.fulfill({ status: 503, body: '' }) : route.fallback()
+  );
+  await page.goto('/pokedex/search');
+  await expect(page.getByRole('alert')).toContainText('could not be loaded');
+  down = false;
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByPlaceholder('Enter search text')).toBeVisible();
+});

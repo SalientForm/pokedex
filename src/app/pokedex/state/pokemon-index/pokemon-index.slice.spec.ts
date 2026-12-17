@@ -5,7 +5,7 @@ describe('pokemonIndex reducer', () => {
     const expected = pokemonIndexAdapter.getInitialState({
       loadingStatus: 'not loaded',
       error: '',
-      selected: 1,
+      selected: 0,
     });
 
     expect(pokemonIndexReducer(undefined, { type: '' })).toEqual(expected);
