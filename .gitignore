@@ -42,3 +42,7 @@ Thumbs.db
 
 # git worktrees (Zirlyn D42)
 /.worktrees/
+
+# Playwright
+/playwright-report
+/test-results

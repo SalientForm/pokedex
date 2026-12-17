@@ -1,0 +1,7 @@
+allowBuilds:
+  # sass's optional file watcher; the build does not need its native binary.
+  '@parcel/watcher': false
+peerDependencyRules:
+  allowedVersions:
+    # typescript-estree's optional native peer asks for 7.1 previews; the 7.0 compiler here is only for `tsc`.
+    '@typescript/native': '7'

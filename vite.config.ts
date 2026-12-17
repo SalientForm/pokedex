@@ -1,44 +1,16 @@
-/// <reference types="vitest" />
-import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import viteTsConfigPaths from 'vite-tsconfig-paths';
+import { configDefaults, defineConfig } from 'vitest/config';
 
+// Ports 4310-4319 are this project's block (~/.claude/CLAUDE.md, the Zirlyn block ledger).
+// Remote access goes through Tailscale Serve (https://lean.tail4b6ff1.ts.net:4310).
 export default defineConfig({
-  cacheDir: './node_modules/.vite/pokedex',
-
-  server: {
-    port: 4200,
-    host: 'localhost',
-  },
-
-  preview: {
-    port: 4300,
-    host: 'localhost',
-  },
-
-  plugins: [
-    react(),
-    viteTsConfigPaths({
-      root: './',
-    }),
-  ],
-
-  // Uncomment this if you are using workers.
-  // worker: {
-  //  plugins: [
-  //    viteTsConfigPaths({
-  //      root: './',
-  //    }),
-  //  ],
-  // },
-
+  plugins: [react()],
+  server: { host: '127.0.0.1', port: 4310, strictPort: true, allowedHosts: ['lean.tail4b6ff1.ts.net'] },
   test: {
     globals: true,
-    cache: {
-      dir: './node_modules/.vitest',
-    },
     environment: 'jsdom',
-    include: ['src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
-    setupFiles: ['./vite.setup-tests.ts'],
+    setupFiles: ['./vitest.setup.ts'],
+    // Unit tests only; the smoke tests in e2e/ run under Playwright (pnpm test:e2e).
+    exclude: [...configDefaults.exclude, 'e2e/**', '.worktrees/**', 'workspace/**'],
   },
 });
