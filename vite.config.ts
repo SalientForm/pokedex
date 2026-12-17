@@ -6,14 +6,11 @@ import viteTsConfigPaths from 'vite-tsconfig-paths';
 export default defineConfig({
   cacheDir: './node_modules/.vite/pokedex',
 
+  // Ports 4310-4319 are this project's block (~/.claude/CLAUDE.md, the Zirlyn block ledger).
   server: {
-    port: 4200,
-    host: 'localhost',
-  },
-
-  preview: {
-    port: 4300,
-    host: 'localhost',
+    port: 4310,
+    host: '127.0.0.1',
+    strictPort: true,
   },
 
   plugins: [
