@@ -17,7 +17,9 @@ prefix `POK` follows the kit's rule for a one-word name (its first three letters
 4. POK-M4.1
 5. POK-M5.1
 6. POK-M5.2
-7. POK-M6.1
+7. POK-M2.3
+8. POK-M2.4
+9. POK-M6.1
 
 ## POK-M2. Audited
 
@@ -37,10 +39,32 @@ fixed, scheduled on this roadmap, or recorded in the TODO list.
 
 ### POK-M2.2 Findings decided with the owner
 
-- **Status:** not started
+- **Status:** specified
 - **Kind:** infrastructure
 - **Goal:** Each remaining finding is reviewed with the owner and becomes a fix, a roadmap phase or a TODO entry.
 - **Depends on:** POK-M2.1
+- **Spec:** docs/specs/2026-12-17-code-audit-design.md
+- **Plan:** —
+
+### POK-M2.3 Accessible by keyboard and screen reader
+
+- **Status:** not started
+- **Kind:** feature
+- **Goal:** Every action is a link or a button with a name: previous and next, the history items and the result
+  cards. The header's Search and Browse become links. The search box has a label. The pages have landmarks and a
+  heading. `eslint-plugin-jsx-a11y` comes back once it supports ESLint 10, or an equivalent check runs in the tests
+  (audit D8).
+- **Depends on:** POK-M4.1 (its styling decision), POK-M5.2 (so the evolution view is included)
+- **Spec:** —
+- **Plan:** —
+
+### POK-M2.4 Small screens
+
+- **Status:** not started
+- **Kind:** feature
+- **Goal:** The app works on a phone. The fixed `min-width: 58rem` and the three columns give way to a layout that
+  stacks, with no sideways scrolling (audit D10).
+- **Depends on:** POK-M4.1 (its styling decision), POK-M5.2 (so the evolution view is included)
 - **Spec:** —
 - **Plan:** —
 
@@ -71,7 +95,10 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
 - **Goal:** Decide with the owner which swaps to make, and add a phase for each one chosen. Candidates: Redux Toolkit
   and RTK Query to TanStack Query (with the view history in React state or a small store); react-bootstrap and
   Bootstrap to another styling approach; the index fetch and fuzzy search (`fuse.js`); and any other swap the audit
-  in POK-M2 points to.
+  in POK-M2 points to. From the audit (`docs/specs/2026-12-17-code-audit-design.md`), also settle these. D5: page
+  exits by `useDelayNavigate`, the View Transitions API or motion's `AnimatePresence`. D6: REST or GraphQL, sprites
+  from the id, and a cache that survives a reload. D7: the store's shape, one API, the history (capped and persisted
+  or not).
 - **Depends on:** POK-M2.2, POK-M3.1
 - **Spec:** —
 - **Plan:** —
@@ -113,8 +140,9 @@ Pokedex is deployed for anyone to use, the same way Elegant Passwords is.
 - **Goal:** GitHub Actions run the checks on every push and pull request. Every push to `main` builds the app under
   its Pages base path and publishes it to GitHub Pages, following Elegant Passwords' `check.yml`, `ci.yml` and
   `pages.yml`. Client-side routes survive a reload on Pages, through a `404.html` fallback or a hash router, decided
-  in the spec.
-- **Depends on:** POK-M5.2
+  in the spec. A footer says the data comes from PokeAPI and that the app is not affiliated with Nintendo, Game Freak or
+  The Pokémon Company (audit D3).
+- **Depends on:** POK-M5.2, POK-M2.3, POK-M2.4
 - **Spec:** —
 - **Plan:** —
 

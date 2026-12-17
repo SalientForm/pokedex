@@ -2,36 +2,8 @@
 @use 'styles/base-animations.scss';
 
 @use 'bootstrap-icons/font/bootstrap-icons.css';
-
-@font-face {
-  font-family: 'Flexo-Thin';
-  src: url('./assets/fonts/285B7A_0_0.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Flexo-Regular';
-  src: url('./assets/fonts/285B7A_1_0.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Flexo-Medium';
-  src: url('./assets/fonts/285B7A_2_0.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Flexo-Light';
-  src: url('./assets/fonts/285B7A_3_0.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Flexo-Demi';
-  src: url('./assets/fonts/285B7A_4_0.woff') format('woff');
-}
-
-@font-face {
-  font-family: 'Flexo-Bold';
-  src: url('./assets/fonts/285B7A_5_0.woff') format('woff');
-}
+// Nunito (SIL Open Font License), self-hosted; it replaced the commercial Flexo webfonts (POK-M2.2, D1).
+@use '@fontsource-variable/nunito/wght.css';
 
 body {
   background: linear-gradient(
@@ -40,7 +12,7 @@ body {
     rgba(100, 100, 100, 0.8) 75%,
     rgba(125, 125, 125, 0.3) 100%
   );
-  font-family: Flexo-Regular, Roboto, sans-serif;
+  font-family: 'Nunito Variable', Nunito, sans-serif;
   min-height: 100vh;
   min-width: 58rem;
   overscroll-behavior-y: none;
@@ -52,5 +24,6 @@ html {
   min-width: 100vw;
   background-repeat: no-repeat;
   background-color: #969696;
-  background-image: url('https://i.pinimg.com/originals/43/ed/d5/43edd5aa5f0de7f410f5e38326f4b94c.png');
+  // Drawn for this app (POK-M2.2, D2); it replaced a hotlinked image.
+  background-image: url('./assets/poke-ball.svg');
 }

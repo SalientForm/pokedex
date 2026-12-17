@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './preloaded-image.module.scss';
 
 interface PreloadedImageProps {
@@ -40,64 +40,58 @@ const imagePreloader: ImageLoader = {
   },
 };
 
-export function PreloadedImage(props: PreloadedImageProps) {
-  const [currentIsLoaded, setCurrentIsLoaded] = useState(false);
-  const currentImageProps = useRef<PreloadedImageProps | undefined>(undefined);
-  const previousImageProps = useRef<PreloadedImageProps | undefined>(undefined);
+interface ShownImages {
+  /** The image asked for; shown, fading in, once it has loaded. */
+  current?: PreloadedImageProps;
+  /** The one before it, fading out. */
+  previous?: PreloadedImageProps;
+  loaded: boolean;
+}
 
-  const listenToPromise = (result: Promise<PreloadItem>) => {
-    setCurrentIsLoaded(false);
-    result.then(({ src, success }) => {
-      if (src === currentImageProps.current?.src) {
-        setCurrentIsLoaded(success);
-      }
-    });
-  };
+const isLoaded = (src: string) => {
+  const item = imagePreloader.loadedImages[src];
+  return !!item && !(item instanceof Promise) && item.success;
+};
+
+/** An image that fades in once loaded, over the previous one fading out. */
+export function PreloadedImage(props: PreloadedImageProps) {
+  const [shown, setShown] = useState<ShownImages>({ loaded: false });
+
+  // A new src: the shown image becomes the previous one (adjusting state while rendering, as React recommends).
+  if (props.src !== shown.current?.src) {
+    setShown({ current: props, previous: shown.current, loaded: isLoaded(props.src) });
+  }
 
   useEffect(() => {
-    if (props.src !== currentImageProps.current?.src) {
-      previousImageProps.current = currentImageProps.current;
-      currentImageProps.current = props;
-      const result = imagePreloader.load(props.src);
-      if (result instanceof Promise) {
-        listenToPromise(result);
-      } else {
-        setCurrentIsLoaded(result.success);
+    const result = imagePreloader.load(props.src);
+    if (!(result instanceof Promise)) {
+      return;
+    }
+    let active = true;
+    result.then(({ src, success }) => {
+      if (active) {
+        setShown((s) => (s.current?.src === src ? { ...s, loaded: success } : s));
       }
-    }
-  }, [props]);
+    });
+    return () => {
+      active = false;
+    };
+  }, [props.src]);
 
-  const getClassNames = (image: PreloadedImageProps) => {
-    if (image.src === currentImageProps.current?.src) {
-      return `${styles['image']} ${styles['image-in']}`;
-    }
-    return `${styles['image']} ${styles['image-out']}`;
-  };
+  const image = (image: PreloadedImageProps, isCurrent: boolean) => (
+    <img
+      key={image.src}
+      className={`${styles['image']} ${styles[isCurrent ? 'image-in' : 'image-out']}`}
+      title={image.title}
+      alt={image.alt}
+      src={image.src}
+    />
+  );
 
   return (
     <div className={`${styles['container']}`}>
-      {currentIsLoaded && currentImageProps.current ? (
-        <img
-          key={currentImageProps.current.src}
-          className={getClassNames(currentImageProps.current)}
-          title={currentImageProps.current.title}
-          alt={currentImageProps.current.alt}
-          src={currentImageProps.current.src}
-        />
-      ) : (
-        ''
-      )}
-      {previousImageProps.current ? (
-        <img
-          key={previousImageProps.current.src}
-          className={getClassNames(previousImageProps.current)}
-          title={previousImageProps.current.title}
-          alt={previousImageProps.current.alt}
-          src={previousImageProps.current.src}
-        />
-      ) : (
-        ''
-      )}
+      {shown.loaded && shown.current ? image(shown.current, true) : null}
+      {shown.previous && shown.previous.src !== shown.current?.src ? image(shown.previous, false) : null}
     </div>
   );
 }

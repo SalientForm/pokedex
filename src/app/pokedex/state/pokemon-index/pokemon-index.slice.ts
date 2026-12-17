@@ -110,24 +110,22 @@ export const selectPokemonIndexItemById = (pokemonId: number) =>
 
 export const selectSelectedPokemonId = createSelector(selectPokemonIndexState, (state) => state.selected);
 
-export const selectPreviousPokemonId = createSelector(
-  selectSelectedPokemonId,
-  selectPokemonIndexIds,
-  (currentId, ids) => {
-    const currentIndex = ids.indexOf(currentId);
-    if (currentIndex > 0) {
-      return ids[currentIndex - 1];
-    } else {
-      return ids[ids.length - 1];
-    }
-  }
+/** PokeAPI numbers a species' default Pokemon by its Pokedex number, and alternate forms from 10001. */
+export const FIRST_FORM_ID = 10001;
+
+/** The Pokedex numbers in the index, in order: what previous and next step through (forms are found by search). */
+export const selectSpeciesPokemonIds = createSelector(selectPokemonIndexIds, (ids) =>
+  ids.filter((id) => id < FIRST_FORM_ID).sort((a, b) => a - b)
 );
 
-export const selectNextPokemonId = createSelector(selectSelectedPokemonId, selectPokemonIndexIds, (currentId, ids) => {
-  const currentIndex = ids.indexOf(currentId);
-  if (currentIndex < ids.length - 1) {
-    return ids[currentIndex + 1];
-  } else {
-    return ids[0];
-  }
-});
+export const selectPreviousPokemonId = createSelector(
+  selectSelectedPokemonId,
+  selectSpeciesPokemonIds,
+  (currentId, ids) => ids.findLast((id) => id < currentId) ?? ids[ids.length - 1]
+);
+
+export const selectNextPokemonId = createSelector(
+  selectSelectedPokemonId,
+  selectSpeciesPokemonIds,
+  (currentId, ids) => ids.find((id) => id > currentId) ?? ids[0]
+);

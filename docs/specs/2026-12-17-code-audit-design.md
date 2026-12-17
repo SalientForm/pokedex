@@ -1,5 +1,5 @@
 ---
-state: draft
+state: under-review
 summary: >
   The POK-M2.1 code review of the whole app (src/, the configs, styles and assets), after the POK-M1 upgrade. Two
   reads, mine and an independent reviewer's, each finding checked against the code. Low-risk fixes went straight in on
@@ -100,4 +100,39 @@ Each finding has a recommendation. The owner's decision is recorded here and bec
 
 ## Decisions
 
-Filled in at POK-M2.2.
+Decided by the owner on 2026-12-17 (POK-M2.2). "Recommendation" means the recommendation above was taken.
+
+| # | Decision | Where it went |
+| --- | --- | --- |
+| D1 | Recommendation | Done: Nunito (OFL, `@fontsource-variable/nunito`, self-hosted) replaced Flexo; the font files are deleted; history is not rewritten |
+| D2 | Draw the ball | Done: `src/assets/poke-ball.svg`, a hand-drawn SVG of about 2 KB that Vite inlines, at the old image's size and place |
+| D3 | Recommendation | POK-M6.1's goal: the footer before going live |
+| D4 | Recommendation | Done: `PreloadedImage` keeps its images in state, with tests; no lint warnings remain |
+| D5 | Recommendation | Done: an exit cut short by another navigation is abandoned and the page shows again, with a smoke test that failed before the fix. The animation approach is part of POK-M4.1 |
+| D6 | Open: to discuss GraphQL, with its effort | POK-M4.1 (below) |
+| D7 | Recommendation | POK-M4.1's goal |
+| D8 | Recommendation | POK-M2.3 |
+| D9 | Recommendation | Each component's tests improve when the component is next changed |
+| D10 | Recommendation | POK-M2.4 |
+| D11 | Recommendation, and a TODO for more data sources | Done: previous and next step through species, and leave a form for the species around it (unit tests). TODO POK-6 |
+| D12 | A TODO to revisit | TODO POK-7 |
+
+### D6, GraphQL: what was found
+
+- PokeAPI's GraphQL API is Hasura-based and still labelled **beta**: `https://beta.pokeapi.co/graphql/v1beta`, with a
+  `v1beta2` schema in the repository. The docs page `pokeapi.co/docs/graphql` is gone (404), and no rate limit is
+  published.
+- On 2026-12-17 both GraphQL endpoints answered **522** (Cloudflare could not reach the origin) on every try over
+  about an hour. REST answered in 0.1 s.
+- **Caching today.** The index of names is kept in Redux for the session. A fetched Pokemon is kept by RTK Query, but
+  only while something shows it, plus 60 seconds (`keepUnusedDataFor`). Nothing survives a reload.
+
+| Option | What changes | Effort |
+| --- | --- | --- |
+| A. Sprites from the id | Result cards build the sprite URL from the id (PokeAPI's sprites repository) and show the name from the index. Abilities move to the detail page only. No request per card. | About 2 hours, with tests |
+| B. GraphQL | One query per search for the 25 results (name, sprites, abilities), and later one for a whole evolution family. It needs a REST fallback while the endpoint is beta and unreliable, typed queries, and mocks for both. | 1 to 2 days, then upkeep of two data paths |
+| C. Keep REST, persist the cache | Keep the 25 requests, add skeleton cards, and persist fetched Pokemon across reloads (IndexedDB, or TanStack Query's persister if POK-M4.1 chooses it). | Half a day |
+
+*Recommendation:* A now, since it is cheap and removes the 25 heavy requests, plus C's persistence as part of the
+POK-M4.1 library decision. Revisit B when PokeAPI's GraphQL leaves beta and stays up, or when a feature needs queries
+REST cannot answer, such as search by type or move.

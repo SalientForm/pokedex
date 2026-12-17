@@ -1,19 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useBlocker } from 'react-router';
 
+/**
+ * Holds a navigation away from `urlBase` for `delay` ms, so the page can play its exit animation while `status` is
+ * 'pending'. Once the exit has started, other navigations are not blocked. If one of them lands before the exit ends
+ * and the router resets the blocker, the exit is abandoned and `status` goes back to 'idle', so the page shows again.
+ */
 export function useDelayNavigate(delay = 500, urlBase: string) {
   const [status, setStatus] = useState<'idle' | 'pending' | 'complete'>('idle');
   const exitTimeoutId = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const exitFired = useRef(false);
   const blocker = useBlocker(({ nextLocation }) => {
-    // !exitTimeoutId.current "once timeout has started, do not block any subsequent navigations"
-    // TODO: is it possible to simply retarget subsequent navigations?
+    // Once the exit has started, do not block any later navigation.
     return nextLocation && nextLocation.pathname.indexOf(urlBase) === -1 && !exitTimeoutId.current;
   });
 
   const startTimeout = useCallback(() => {
     if (!exitTimeoutId.current && blocker.state === 'blocked') {
       setStatus('pending');
+      exitFired.current = false;
       exitTimeoutId.current = setTimeout(() => {
+        exitFired.current = true;
         if (blocker.state === 'blocked' && blocker.proceed) {
           blocker.proceed();
         }
@@ -30,8 +37,11 @@ export function useDelayNavigate(delay = 500, urlBase: string) {
   useEffect(() => {
     startTimeout();
     return () => {
-      if (exitTimeoutId.current) {
+      // The blocker changed before the exit ended (another navigation landed): abandon the exit.
+      if (exitTimeoutId.current && !exitFired.current) {
         clearTimeout(exitTimeoutId.current);
+        exitTimeoutId.current = undefined;
+        setStatus('idle');
       }
     };
   }, [blocker, startTimeout, urlBase]);

@@ -90,3 +90,25 @@ test('when PokeAPI is down, the app says so and loads on "Try again"', async ({ 
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByPlaceholder('Enter search text')).toBeVisible();
 });
+
+test('a second click during the exit animation leaves the page visible', async ({ page }) => {
+  // The opacity the user sees: the product of every ancestor's.
+  const shownOpacity = () =>
+    page.evaluate(() => {
+      let element: Element | null = document.querySelector('i.bi-chevron-right');
+      let opacity = 1;
+      for (; element; element = element.parentElement) {
+        opacity *= Number(getComputedStyle(element).opacity);
+      }
+      return opacity;
+    });
+  await page.goto('/pokemon/detail/25');
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await page.locator('i.bi-chevron-right').click();
+  await expect(detailTitle(page)).toHaveText('eevee #0133');
+  // Search starts the detail page's exit; the history item, clicked before it ends, stays on the detail page.
+  await page.getByRole('button', { name: 'Search' }).click();
+  await page.locator('[title="pikachu #0025"]').click();
+  await page.waitForTimeout(800);
+  await expect.poll(shownOpacity).toBe(1);
+});

@@ -1,7 +1,7 @@
 # TODO
 
 Reviewed: 2026-12-17
-Next ID: 6
+Next ID: 8
 
 Ideas, tasks and small items that are not yet planned. Each entry keeps its id (`POK-<n>`) for life; ids are never
 reused. Planning or finishing an entry deletes it from this file. Order is priority, highest first. The first entries
@@ -47,3 +47,23 @@ Prefetch the Pokemon's details, image and evolution chain on hover, so opening i
 - **Added:** 2026-12-17
 
 `public/favicon.ico` is still the scaffold's.
+
+## POK-6 More sources of Pokemon data
+
+- **Area:** app
+- **Source:** user
+- **Added:** 2026-12-17
+
+Bring in data PokeAPI does not hold, such as alternate forms explained, lore and where to find each Pokemon, perhaps
+through retrieval over other sources (a RAG solution). Raised with audit D11, when previous and next stopped stepping
+into alternate forms.
+
+## POK-7 Revisit the bundle size
+
+- **Area:** app
+- **Source:** docs/specs/2026-12-17-code-audit-design.md
+- **Added:** 2026-12-17
+
+The build is 562 kB (185 kB gzip), over Vite's 500 kB warning, with nothing split (audit D12). Revisit after
+POK-M4.1, which may change the largest dependencies.
+
