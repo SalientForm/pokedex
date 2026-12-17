@@ -49,14 +49,14 @@ Latest on npm on 2026-12-17. "Latest at install" is what the plan pins; if a rel
 | @types/react, @types/react-dom | 18.0 | 19.3 | |
 | @reduxjs/toolkit | 1.9.3 | 2.16 | RTK 2: ESM, object form of `createSlice.extraReducers` removed (not used here), `dist/` deep imports gone |
 | react-redux | 8.0.5 | 9.3 | |
-| react-router | 6.16 | 8.5 | v8 removes `react-router-dom`. `RouterProvider` comes from `react-router/dom`, everything else from `react-router` |
+| react-router | 6.16 | 8.5.4 (8.5.5 too new for the release-age check) | v8 removes `react-router-dom`. `RouterProvider` comes from `react-router/dom`, everything else from `react-router` |
 | react-router-dom | 6.16 | removed | |
 | framer-motion | 10.16 | `motion` 15.0 | the same library under its current name; imports move to `motion/react` |
 | fuse.js | 6.6 | 7.5 | |
 | bootstrap | 5.2 | 5.3.9 | |
 | bootstrap-icons | 1.10 (and a CDN `@import` of 1.10.5) | 1.13 | served from the package, not the CDN |
 | react-bootstrap | 2.7 | 2.10 | |
-| sass | 1.55 | latest at install (2.x was released 2026-12-16; 1.109 otherwise) | the styles already use `@use`; the one `@import` is a plain CSS `url()` |
+| sass | 1.55 | 1.109 | 2.0 (2026-12-16) is held back by pnpm's release-age check; the styles already use `@use` |
 | uuid, @types/uuid | 9 | removed | imported nowhere |
 | @swc/helpers, @swc/cli, @swc/core | 0.5, 0.1, 1.3 | removed | Nx's build helpers; `@vitejs/plugin-react` does not need them |
 | vite | 4.3 | 8.4 | |
@@ -70,12 +70,12 @@ Latest on npm on 2026-12-17. "Latest at install" is what the plan pins; if a rel
 | @testing-library/dom | — | 10.4 | |
 | @testing-library/jest-dom | 5.16 | 8.0 | imported as `@testing-library/jest-dom/vitest`; `@types/testing-library__jest-dom` removed |
 | @testing-library/user-event | — | 14.6 | for the tests POK-M2 adds |
-| typescript | 5.0 | 7.0 | the native compiler; tsconfig modernised (below) |
+| typescript | 5.0 | 7.0 for `tsc`, as `@typescript/native`; 6.0 as `typescript` (`@typescript/typescript6`) | typescript-eslint does not support 7.0 yet (D5) |
 | @types/node | 18 | 26 | |
 | eslint | 8.15 | 10 | flat config `eslint.config.mjs` |
 | @typescript-eslint/* | 5.58 | `typescript-eslint` 8 | |
 | eslint-plugin-react-hooks | 4.6 | 7.1 | |
-| eslint-plugin-react, -import, -jsx-a11y | 7.32, 2.27, 6.7 | latest that support ESLint 10, or dropped | see D6 |
+| eslint-plugin-react, -import, -jsx-a11y | 7.32, 2.27, 6.7 | dropped | jsx-a11y 6.10 supports ESLint 9 at most (D6) |
 | eslint-config-prettier | 8.1 | latest | |
 | prettier | 2.6 | 3.10 | |
 | nx, @nx/* (7 packages) | 16.2.1 | removed | D2 |
@@ -101,25 +101,35 @@ Latest on npm on 2026-12-17. "Latest at install" is what the plan pins; if a rel
 - **D5. TypeScript 7 configuration.** One `tsconfig.json` (with `tsconfig.app.json` and `tsconfig.spec.json` kept only
   if the test globals need a separate program) on `target`/`lib` ES2023, `module: ESNext`,
   `moduleResolution: bundler`, `jsx: react-jsx`, `strict`, `noEmit`, `skipLibCheck`, `verbatimModuleSyntax`,
-  `types: ["vite/client"]` (plus the Vitest and jest-dom types for tests). `baseUrl`, `emitDecoratorMetadata`,
+  `types: ["node", "vite/client", "vitest/globals"]`, with the specs, `e2e/` and the configs in the one program.
+  TypeScript 7 ships no API, so typescript-eslint cannot run on it: following Microsoft's side-by-side setup,
+  `@typescript/native` is TypeScript 7 (`tsc`) and `typescript` is `@typescript/typescript6`, the 6.0 API, for
+  typescript-eslint alone. When typescript-eslint supports 7.1, the alias goes. `baseUrl`, `emitDecoratorMetadata`,
   `experimentalDecorators`, `importHelpers` and the `@nx/react` typings go. Their CSS-module and image declarations
   come from `vite/client`. `noUncheckedIndexedAccess` and `noUnusedLocals` are *not* turned on here: they would make
   this phase a code audit (POK-M2.1).
 - **D6. ESLint 10 flat config.** `@eslint/js` recommended, `typescript-eslint` recommended,
-  `eslint-plugin-react-hooks` recommended, `eslint-plugin-react-refresh`, `eslint-config-prettier`, and the existing
-  `curly: error` rule. `eslint-plugin-jsx-a11y` stays if a release supports ESLint 10. Otherwise it is dropped and
-  noted for POK-M2.1. `eslint-plugin-import` and `eslint-plugin-react` are dropped: typescript-eslint and
-  react-hooks cover what they caught. New lint errors are fixed only where the fix is mechanical. Judgement calls are
-  disabled per line with a `POK-M2.1` comment and listed for the audit.
+  `eslint-plugin-react-hooks` recommended, `eslint-plugin-react-refresh`, `eslint-config-prettier`, the existing
+  `curly: error` rule, and `consistent-type-imports` (applied with `--fix`, for `verbatimModuleSyntax`).
+  `eslint-plugin-jsx-a11y` is dropped: no release supports ESLint 10, so accessibility goes to POK-M2.1 by reading.
+  `eslint-plugin-import` and `eslint-plugin-react` are dropped: typescript-eslint and react-hooks cover what they
+  caught. `no-unused-vars` and `no-explicit-any` stay warnings, as Nx's config had them, and react-hooks 7's new
+  React Compiler rules (`refs`, `set-state-in-effect`) are warnings until POK-M2.1 decides each. Lint passes with 36
+  warnings, all for the audit.
 - **D7. Prettier 3** with the existing `.prettierrc`. The repository is reformatted in a commit of its own, so the
   upgrade commits stay readable.
 - **D8. Ports** (POK-M1.2). Pokedex takes the next free block in the Zirlyn ledger, expected to be 4310-4319
   (confirmed with `workspace-hub-port-allocate` at the time). 4310 is the Vite dev server (`127.0.0.1`,
   `strictPort`, `allowedHosts` for Tailscale), and 4314 is reserved for the Workspace Wayfinder instance
-  (POK-M3.1), following Elegant Passwords' 4270/4274. One-off: 14312 for the Playwright target. No preview port.
-- **D9. Hub registration** (POK-M1.2). `workspace-hub.json` at the root declares the `web` service (`pnpm dev`, port
-  and Serve 4310). Then `pnpm scan` runs in Zirlyn and `hub keep pokedex web` starts it. UAT of this branch serves its
-  worktree on 4310 (`hub start pokedex web --checkout <worktree>`), then the main checkout again after merge.
+  (POK-M3.1), following Elegant Passwords' 4270/4274. One-off: 14312 (the build) and 14313 (the dev server, for
+  StrictMode) for Playwright. No preview port. Reserved on 2026-12-17 (Zirlyn commit `8749426`).
+- **D9. Hub registration** (POK-M1.2). `workspace-hub.json` in the main checkout declares the `web` service
+  (`pnpm exec vite`, port and Serve 4310). It is not committed: a global git ignore keeps every project's manifest
+  local, and Zirlyn keeps a copy. The hub reads only the main checkout, so `main` took one small commit ahead of the
+  merge (`945ea83`, the dev server off 4200 and the preview port gone) for the scan to make Pokedex active. Tailscale
+  Serve maps `:4310` to `127.0.0.1:4310`. UAT serves this branch's worktree on 4310
+  (`hub start pokedex web --checkout <worktree>`). After the merge, the main checkout is served again and kept
+  (`hub keep pokedex web`).
 
 ## What the upgrade is known to break
 
@@ -144,7 +154,9 @@ The phase is done when all of these pass on the branch, and then the owner's UAT
 
 1. `pnpm install --frozen-lockfile` on a clean clone.
 2. `pnpm typecheck`, `pnpm lint`, `pnpm test` (every existing spec passes; none deleted to make it pass), `pnpm build`,
-   `pnpm test:e2e`.
+   `pnpm test:e2e`. On `main` before the upgrade, 5 of the 20 unit tests already failed, each for its test setup (no
+   data router for `useBlocker`, an index never seeded, a stale expectation, a frozen state). They are fixed here,
+   since they are tests, not the app.
 3. No new console errors or warnings in the browser beyond those on `main` (React 19 and Router 8 deprecations
    included). The `console.log` calls in `evolution-chain.service.ts` are left for POK-M2.1.
 4. **UAT checklist**, on `https://lean.tail4b6ff1.ts.net:4310` with the branch's worktree served:

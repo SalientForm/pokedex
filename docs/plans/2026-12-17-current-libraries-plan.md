@@ -40,4 +40,20 @@ step from step 3 on: `pnpm typecheck && pnpm lint && pnpm test && pnpm build`.
 
 ## Log
 
-Record here anything a step finds that the spec did not expect.
+What the steps found that the spec did not expect.
+
+- **2026-12-17, one install instead of steps 2 to 7.** Every library was installed at its current version at once,
+  then the code was fixed. The commits still follow the steps: toolchain (`650df09`), source (`7efce59`), tests
+  (`cde64f4`), Prettier (`3abd4fe`), Playwright (`605e2df`).
+- **Baseline.** On `main` with its own lockfile, 5 of 20 unit tests failed and typecheck and build passed. The specs
+  were never typechecked (Nx's `tsconfig.app.json` excluded them). Two had props their components no longer take.
+- **pnpm's release-age check** held sass at 1.109 (2.0 was a day old) and react-router at 8.5.4.
+- **typescript-eslint does not support TypeScript 7** (it refuses to load). It now runs beside it on the 6.0 API (spec
+  D5).
+- **eslint-plugin-jsx-a11y** has no release for ESLint 10, so it is dropped (spec D6).
+- **Markdown is out of Prettier.** Prettier 3 pads markdown tables. The docs keep the Workspace Wayfinder layout.
+- **The hub reads only the main checkout**, and manifests are ignored globally. So `main` took the port change first
+  (`945ea83`, merged into the branch), and the manifest is a local file (spec D9).
+- **Live check.** The app served by the hub on 4310 against the real PokeAPI: search, Eevee to Vaporeon by next, back
+  to search, with no console errors or warnings. The bundle is 562 kB (185 kB gzip), up from 450 kB (148 kB) with React
+  19 and motion; Vite warns above 500 kB. Code splitting goes to POK-M2.1.

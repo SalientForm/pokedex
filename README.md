@@ -1,54 +1,46 @@
-# Pokedex Example App
+# Pokedex
 
-## Setup
+A Pokedex in the browser: fuzzy search over every Pokemon, a detail page with previous and next, a view history, and
+animated transitions. It reads [PokeAPI](https://pokeapi.co/) directly and has no server of its own.
 
-- Clone the repo
-- Install local dependencies `npm i`
-- Run `nx serve`
+What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-## Update 5/30/23
+## Requirements
 
-### Targets
+- Node 24 or later, and pnpm 11.5 (`packageManager` in `package.json`; `corepack enable pnpm` provides it)
+- Chromium for the smoke tests, once: `pnpm exec playwright install chromium-headless-shell`
 
-- Provide "PR-ready" code
-- Implement remaining bonus features
-- Apply what we covered in the interview
-- Improve unit test coverage
+## Setup and run
 
-### Details
+```bash
+pnpm install
+pnpm dev            # http://127.0.0.1:4310
+```
 
-- Cleaned up code and structure
-  - Updated prettier configuration for JSX
-  - Removed ts-ignore lines
-  - Applied prettier to entire codebase
-  - Improved feature-orientation of code structure
-  - Moved state-slices to associated features
-  - Added `{ "curly": "error" }` eslint rule
-- Added `PokemonProvider` / `usePokemon` context
-- Added [React Router](https://reactrouter.com/en/main)
-- Added full-detail view
-  - Evolutions are scaffolded but still **TBD**
-- Added `useLocalStorage` hook
-  - SearchText restores to last value
+On Lean, the dev server runs under the Zirlyn workspace hub (`hub start pokedex web`), reached at
+`https://lean.tail4b6ff1.ts.net:4310`. To try a branch, serve its worktree on the same port:
+`pnpm -C ~/projects/salientform/zirlyn hub start pokedex web --checkout "$PWD/.worktrees/<name>"`.
 
-## Features
+## Scripts
 
-1. Search with the search bar to search by name
-2. Click on individual search results to view the Pokemon detail
-3. Click on history items to view previously viewed Pokemon
+| Script | What it does |
+| --- | --- |
+| `pnpm dev` | Vite dev server on 127.0.0.1:4310 |
+| `pnpm build` | typecheck, then the production build into `dist/` |
+| `pnpm typecheck` | `tsc -b` (TypeScript 7) |
+| `pnpm lint` | ESLint 10 (typescript-eslint runs on the TypeScript 6 API beside it) |
+| `pnpm format` / `format:check` | Prettier 3 (markdown is left out) |
+| `pnpm test` / `test:watch` / `test:coverage` | the unit tests (Vitest 5, jsdom) |
+| `pnpm test:e2e` | Playwright smoke tests against the build (port 14312) and the dev server (14313), with PokeAPI mocked from `e2e/fixtures` |
+| `pnpm check` | all of the above, in order |
 
-## Choices
+## Ports
 
-1. The index of all Pokemon is loaded unfront (not the details) to enable fuzzy search
-1. Fuzzy search has been implemented with [fuse.js](https://fusejs.io/)
-1. Use of the scaffolding tool [Nx](https://nx.dev/)
-1. Use of [CSS Modules](https://github.com/gajus/react-css-modules) to namespace CSS rules
-1. Use of [React Bootstrap components](https://react-bootstrap.github.io/)
+The project's block is 4310-4319: 4310 is the dev server, and 4314 is held for the Workspace Wayfinder instance
+(POK-M3.1). The smoke tests' servers take one-off ports outside the block, 14312 and 14313.
 
-## Next steps
+## Stack
 
-- Add unit tests to reach good coverage
-- Implement queue or a query-library to debounce loading of Pokemon details
-- Add ability to search by Pokemon id #
-- Implement separate view-detail screen to show additional details
-- incorporate https://github.com/PokeAPI/pokeapi
+React 19, Redux Toolkit 2 with RTK Query, React Router 8, motion, react-bootstrap with Bootstrap 5.3 and Sass, and
+fuse.js for fuzzy search. Built with Vite 8. The full index of Pokemon is loaded up front, because PokeAPI has no
+fuzzy search. Styles are CSS modules.
