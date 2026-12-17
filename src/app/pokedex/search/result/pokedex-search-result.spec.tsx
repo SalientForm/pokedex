@@ -2,7 +2,8 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router';
 import { rootStore } from '../../../state/root-store';
-import PokedexSearchResult, { PokedexSearchResultProps } from './pokedex-search-result';
+import type { PokedexSearchResultProps } from './pokedex-search-result';
+import PokedexSearchResult from './pokedex-search-result';
 
 const mockProps: PokedexSearchResultProps = { searchText: 'text' };
 

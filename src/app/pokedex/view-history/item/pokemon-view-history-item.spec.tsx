@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { rootStore } from '../../../state/root-store';
 import PokemonViewHistoryItem from './pokemon-view-history-item';
-import { PokemonViewHistoryEntity } from '../../state/pokemon-view-history/pokemon-view-history.slice';
+import type { PokemonViewHistoryEntity } from '../../state/pokemon-view-history/pokemon-view-history.slice';
 
 const mockViewHistoryItem: PokemonViewHistoryEntity = {
   id: 'id',

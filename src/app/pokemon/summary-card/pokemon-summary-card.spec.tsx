@@ -2,11 +2,11 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { rootStore } from '../../state/root-store';
 
-import PokemonSummaryCard, { PokemonCardSummaryProps } from './pokemon-summary-card';
+import type { PokemonCardSummaryProps } from './pokemon-summary-card';
+import PokemonSummaryCard from './pokemon-summary-card';
 
 const mockProps: PokemonCardSummaryProps = {
-  pokemonId: 1,
-  pokemonName: 'Pokemon-Name',
+  title: 'Pokemon-Name',
   className: 'm-3',
 };
 

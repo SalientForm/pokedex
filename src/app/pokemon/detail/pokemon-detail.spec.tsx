@@ -1,15 +1,9 @@
-import { render } from '@testing-library/react';
-import { Provider } from 'react-redux';
-import { rootStore } from '../../state/root-store';
+import { renderInDataRouter } from '../../../test/render-in-data-router';
 import PokemonDetail from './pokemon-detail';
 
 describe('PokemonDetail', () => {
   it('should render successfully', () => {
-    const { baseElement } = render(
-      <Provider store={rootStore}>
-        <PokemonDetail />
-      </Provider>
-    );
+    const { baseElement } = renderInDataRouter(<PokemonDetail />);
     expect(baseElement).toBeTruthy();
   });
 });

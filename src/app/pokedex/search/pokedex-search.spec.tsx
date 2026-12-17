@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import { PokedexDispatch, rootStore } from '../../state/root-store';
+import type { PokedexDispatch} from '../../state/root-store';
+import { rootStore } from '../../state/root-store';
 import PokedexSearch from './pokedex-search';
-import { PokedexSearchResultProps } from './result/pokedex-search-result';
+import type { PokedexSearchResultProps } from './result/pokedex-search-result';
 
 vi.mock('./result/pokedex-search-result', () => ({
   default: (props: PokedexSearchResultProps) => <div data-testid='pokedexSearchResult'>{props.searchText}</div>,

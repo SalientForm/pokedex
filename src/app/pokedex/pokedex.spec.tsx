@@ -1,6 +1,4 @@
-import { render } from '@testing-library/react';
-import { Provider } from 'react-redux';
-import { rootStore } from '../state/root-store';
+import { renderInDataRouter } from '../../test/render-in-data-router';
 import Pokedex from './pokedex';
 
 vi.mock('./search/pokedex-search');
@@ -8,11 +6,7 @@ vi.mock('./view-history/pokedex-pokemon-view-history');
 
 describe('Pokedex', () => {
   it('should render successfully', () => {
-    const { baseElement } = render(
-      <Provider store={rootStore}>
-        <Pokedex />
-      </Provider>
-    );
+    const { baseElement } = renderInDataRouter(<Pokedex />, { path: '/pokedex/search' });
     expect(baseElement).toBeTruthy();
   });
 });

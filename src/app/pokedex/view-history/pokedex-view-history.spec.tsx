@@ -7,7 +7,7 @@ describe('PokedexViewHistory', () => {
   it('should render successfully', () => {
     const { baseElement } = render(
       <Provider store={rootStore}>
-        <PokedexViewHistory />
+        <PokedexViewHistory onClickViewHistoryItem={() => undefined} />
       </Provider>
     );
     expect(baseElement).toBeTruthy();

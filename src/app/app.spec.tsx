@@ -1,13 +1,11 @@
-import { render } from '@testing-library/react';
-import module from 'module';
+import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import { BrowserRouter } from 'react-router-dom';
 import App from './app';
 import * as pokemonIndexSlice from './pokedex/state/pokemon-index/pokemon-index.slice';
-import { PokedexDispatch, rootStore } from './state/root-store';
+import { rootStore } from './state/root-store';
 
 vi.mock('./pokedex/state/pokemon-index/pokemon-index.slice', async () => {
-  const actual = (await vi.importActual('./pokedex/state/pokemon-index/pokemon-index.slice')) as module;
+  const actual = await vi.importActual<typeof pokemonIndexSlice>('./pokedex/state/pokemon-index/pokemon-index.slice');
   return {
     ...actual,
     fetchAllPokemonIndex: () => ({
@@ -16,12 +14,17 @@ vi.mock('./pokedex/state/pokemon-index/pokemon-index.slice', async () => {
   };
 });
 
+// App renders nothing until the index holds Pokemon #1; seed it as a finished fetch would.
+const seedIndex = () =>
+  rootStore.dispatch({
+    type: 'pokemonIndex/fetchStatus/fulfilled',
+    payload: [{ id: 1, name: 'bulbasaur', url: 'https://pokeapi.co/api/v2/pokemon/1/' }],
+  });
+
 const defaultRender = () =>
   render(
     <Provider store={rootStore}>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <App />
     </Provider>
   );
 
@@ -31,15 +34,16 @@ describe('App', () => {
     expect(baseElement).toBeTruthy();
   });
 
-  it('should have a greeting as the title', () => {
-    const { getByText } = defaultRender();
-    expect(getByText(/Pokédex/i)).toBeTruthy();
+  it('should have a greeting as the title', async () => {
+    seedIndex();
+    defaultRender();
+    expect(await screen.findByText(/Pokédex/i)).toBeTruthy();
   });
 
-  it('should have a greeting as the title', () => {
-    rootStore.dispatch = vi.fn() as PokedexDispatch;
+  it('should fetch the Pokemon index on mount', () => {
+    const dispatch = vi.spyOn(rootStore, 'dispatch');
     defaultRender();
-    expect(rootStore.dispatch).toHaveBeenCalledTimes(1);
-    expect(rootStore.dispatch).toHaveBeenCalledWith(pokemonIndexSlice.fetchAllPokemonIndex());
+    expect(dispatch).toHaveBeenCalledWith(pokemonIndexSlice.fetchAllPokemonIndex());
+    dispatch.mockRestore();
   });
 });
