@@ -26,13 +26,13 @@ fixed, scheduled on this roadmap, or recorded in the TODO list.
 
 ### POK-M2.1 Code review and low-risk fixes
 
-- **Status:** not started
+- **Status:** specified
 - **Kind:** infrastructure
 - **Goal:** A code review of the entire app (correctness, React and Redux usage, accessibility, tests, dead code). The
   low-risk, easy fixes go straight in. Everything else is written up as findings.
 - **Not in scope:** Library swaps (POK-M4.1). The evolution view (POK-M5).
 - **Depends on:** POK-M1.1
-- **Spec:** —
+- **Spec:** docs/specs/2026-12-17-code-audit-design.md
 - **Plan:** —
 
 ### POK-M2.2 Findings decided with the owner
