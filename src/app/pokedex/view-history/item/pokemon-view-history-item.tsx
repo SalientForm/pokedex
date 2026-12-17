@@ -22,12 +22,12 @@ export function PokemonViewHistoryItem(props: ViewHistoryItemProps) {
 
   useEffect(() => {
     const backgroundImage = pokemon$?.sprites?.front_default;
-    setTimeout(()=>{
+    setTimeout(() => {
       setBackgroundStyle({
         backgroundImage: `url("${backgroundImage}")`,
         backgroundPosition: 'top -20px right -15px',
         backgroundRepeat: 'no-repeat',
-    })
+      });
     }, 125);
   }, [pokemon$]);
 

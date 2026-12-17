@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import { pokemonEvolutionChainApi } from "../pokemon/state/evolution-chain/evolution-chain.service";
+import { pokemonEvolutionChainApi } from '../pokemon/state/evolution-chain/evolution-chain.service';
 import { pokemonApi } from '../pokemon/state/pokemon/pokemon.service';
 import { POKEMON_INDEX_FEATURE_KEY, pokemonIndexReducer } from '../pokedex/state/pokemon-index/pokemon-index.slice';
 import {
@@ -17,6 +17,9 @@ export const rootStore = configureStore({
     [pokemonApi.reducerPath]: pokemonApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(pokemonApi.middleware, pokemonEvolutionChainApi.middleware),
+    getDefaultMiddleware({ serializableCheck: false }).concat(
+      pokemonApi.middleware,
+      pokemonEvolutionChainApi.middleware
+    ),
   devTools: import.meta.env.DEV,
 });

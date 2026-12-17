@@ -1,5 +1,4 @@
-import type {
-  PokemonViewHistoryEntity} from './pokemon-view-history.slice';
+import type { PokemonViewHistoryEntity } from './pokemon-view-history.slice';
 import {
   addPokemonViewHistoryItemByPokemonId,
   pokemonViewHistoryAdapter,

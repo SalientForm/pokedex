@@ -2,11 +2,8 @@ import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { PokemonProvider } from './state/pokemon/pokemon-provider';
 import { pokemonIndexActions, selectSelectedPokemonId } from '../pokedex/state/pokemon-index/pokemon-index.slice';
-import type {
-  PokemonViewHistoryEntity} from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
-import {
-  addPokemonViewHistoryItemByPokemonId
-} from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
+import type { PokemonViewHistoryEntity } from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
+import { addPokemonViewHistoryItemByPokemonId } from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
 import PokedexViewHistory from '../pokedex/view-history/pokedex-view-history';
 import type { PokedexDispatch } from '../state/root-store';
 import PokemonDetail from './detail/pokemon-detail';
@@ -27,7 +24,7 @@ export function Pokemon(props: PokemonProps) {
   const { id: pokemonIdUrlParam } = useParams();
   const selectedPokemonId = useSelector(selectSelectedPokemonId);
   // param value for pokemonId is priority
-  const pokemonId = pokemonIdUrlParam ? parseInt(pokemonIdUrlParam) : selectedPokemonId ?? 1;
+  const pokemonId = pokemonIdUrlParam ? parseInt(pokemonIdUrlParam) : (selectedPokemonId ?? 1);
   const dispatch = useDispatch<PokedexDispatch>();
   const navigate = useNavigate();
 
@@ -46,7 +43,7 @@ export function Pokemon(props: PokemonProps) {
   };
 
   return (
-    <div className={`${styles['container']}` + (delayNavigationStatus==='pending' ? ` ${styles['exit']}` : ``)}>
+    <div className={`${styles['container']}` + (delayNavigationStatus === 'pending' ? ` ${styles['exit']}` : ``)}>
       <PokemonProvider pokemonId={pokemonId}>
         <PokemonDetail></PokemonDetail>
       </PokemonProvider>

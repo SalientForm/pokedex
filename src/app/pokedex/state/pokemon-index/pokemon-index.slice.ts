@@ -1,12 +1,5 @@
-import type {
-  EntityState,
-  PayloadAction} from '@reduxjs/toolkit';
-import {
-  createAsyncThunk,
-  createEntityAdapter,
-  createSelector,
-  createSlice
-} from '@reduxjs/toolkit';
+import type { EntityState, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createEntityAdapter, createSelector, createSlice } from '@reduxjs/toolkit';
 import Fuse from 'fuse.js';
 import { getIdFromUrl } from '../../../common/helpers';
 import type { PokeApiListResponse } from '../../../state/pokeapi.model';
@@ -117,14 +110,18 @@ export const selectPokemonIndexItemById = (pokemonId: number) =>
 
 export const selectSelectedPokemonId = createSelector(selectPokemonIndexState, (state) => state.selected);
 
-export const selectPreviousPokemonId = createSelector(selectSelectedPokemonId, selectPokemonIndexIds, (currentId, ids) => {
-  const currentIndex = ids.indexOf(currentId);
-  if (currentIndex > 0) {
-    return ids[currentIndex - 1];
-  } else {
-    return ids[ids.length - 1];
+export const selectPreviousPokemonId = createSelector(
+  selectSelectedPokemonId,
+  selectPokemonIndexIds,
+  (currentId, ids) => {
+    const currentIndex = ids.indexOf(currentId);
+    if (currentIndex > 0) {
+      return ids[currentIndex - 1];
+    } else {
+      return ids[ids.length - 1];
+    }
   }
-});
+);
 
 export const selectNextPokemonId = createSelector(selectSelectedPokemonId, selectPokemonIndexIds, (currentId, ids) => {
   const currentIndex = ids.indexOf(currentId);

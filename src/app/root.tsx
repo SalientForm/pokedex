@@ -4,7 +4,6 @@ import { defaultLayoutConfig } from './config/default-layout.config';
 import React, { useCallback } from 'react';
 import { motion } from 'motion/react';
 
-
 export function Root() {
   const location = useLocation();
   const navigate = useNavigate();

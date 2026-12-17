@@ -1,8 +1,7 @@
-import type { EntityState } from "@reduxjs/toolkit";
-import { createEntityAdapter } from "@reduxjs/toolkit";
+import type { EntityState } from '@reduxjs/toolkit';
+import { createEntityAdapter } from '@reduxjs/toolkit';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { Pokemon } from '../../../pokeapi/model';
-
 
 export const pokemonAdapter = createEntityAdapter<Pokemon>();
 

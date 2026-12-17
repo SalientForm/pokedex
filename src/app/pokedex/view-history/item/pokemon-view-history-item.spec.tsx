@@ -15,7 +15,7 @@ describe('ViewHistoryItem', () => {
   it('should render successfully', () => {
     const { baseElement } = render(
       <Provider store={rootStore}>
-        <PokemonViewHistoryItem onClick={()=> ({})} viewHistoryItem={mockViewHistoryItem} />
+        <PokemonViewHistoryItem onClick={() => ({})} viewHistoryItem={mockViewHistoryItem} />
       </Provider>
     );
     expect(baseElement).toBeTruthy();

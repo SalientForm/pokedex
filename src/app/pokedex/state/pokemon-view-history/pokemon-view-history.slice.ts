@@ -1,12 +1,5 @@
-import type {
-  EntityState,
-  PayloadAction} from '@reduxjs/toolkit';
-import {
-  createAsyncThunk,
-  createEntityAdapter,
-  createSelector,
-  createSlice
-} from '@reduxjs/toolkit';
+import type { EntityState, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createEntityAdapter, createSelector, createSlice } from '@reduxjs/toolkit';
 import type { PokedexFeatureState } from '../../../state/pokedex-feature-state';
 import { selectPokemonIndexItemById } from '../pokemon-index/pokemon-index.slice';
 

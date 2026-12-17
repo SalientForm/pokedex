@@ -5,7 +5,9 @@
   height: calc(100vh - 6.5rem);
   max-height: calc(100vh - 6.5rem);
   position: relative;
-  animation: fadeIn 300ms ease-out, enterUp 200ms ease-in-out;
+  animation:
+    fadeIn 300ms ease-out,
+    enterUp 200ms ease-in-out;
   transform-origin: top center;
 }
 
@@ -32,7 +34,9 @@
 // TODO: generalize this exit animation?
 
 .exit {
-  animation: fadeOut 200ms ease-in, exitDown 200ms ease-in;
+  animation:
+    fadeOut 200ms ease-in,
+    exitDown 200ms ease-in;
   opacity: 0;
   top: 1.5rem;
   //padding-bottom: 10rem;

@@ -28,7 +28,8 @@
   animation: scaleOut 0.75s ease-out;
 }
 
-.container Button, .container .title {
+.container Button,
+.container .title {
   animation: enterDown 0.6s ease-out;
   position: relative;
   top: 0;

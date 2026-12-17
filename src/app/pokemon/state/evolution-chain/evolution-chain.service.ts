@@ -27,9 +27,7 @@ export const pokemonEvolutionChainApi = createApi({
       query: (pokemonSpeciesName: string) => `pokemon-species/${pokemonSpeciesName}`,
       extraOptions: {},
     }),
-
   }),
 });
 
 export const { useFetchEvolutionChainBySpeciesQuery } = pokemonEvolutionChainApi;
-
