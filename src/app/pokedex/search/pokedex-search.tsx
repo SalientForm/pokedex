@@ -7,15 +7,11 @@ import PokedexSearchResult from './result/pokedex-search-result';
 export function PokedexSearch() {
   const [searchText, setSearchText] = useState('');
 
-  const handlePokemonSearchTextChange = (searchText: string) => {
-    setSearchText(searchText);
-  };
-
   return (
     <Card className={styles['container']}>
       <div className={styles['title']}>Search</div>
-      <PokedexSearchForm handlePokemonSearch={handlePokemonSearchTextChange} />
-      <PokedexSearchResult searchText={searchText}></PokedexSearchResult>
+      <PokedexSearchForm handlePokemonSearch={setSearchText} />
+      <PokedexSearchResult searchText={searchText} />
     </Card>
   );
 }

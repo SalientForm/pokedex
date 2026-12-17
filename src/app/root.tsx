@@ -1,22 +1,13 @@
-import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router';
-import DefaultLayout from './layout/default-layout';
-import { defaultLayoutConfig } from './config/default-layout.config';
-import React, { useCallback } from 'react';
 import { motion } from 'motion/react';
+import { Outlet } from 'react-router';
+import { defaultLayoutConfig } from './config/default-layout.config';
+import DefaultLayout from './layout/default-layout';
 
+/** The layout around every page. The content fades in once, on the first load; page exits are useDelayNavigate's. */
 export function Root() {
-  const location = useLocation();
-  const navigate = useNavigate();
-
   return (
     <DefaultLayout layoutProps={defaultLayoutConfig}>
-      <motion.div
-        key={'location.pathname'}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        className={'w-100'}
-      >
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className={'w-100'}>
         <Outlet />
       </motion.div>
     </DefaultLayout>

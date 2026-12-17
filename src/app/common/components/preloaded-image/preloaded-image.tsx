@@ -15,7 +15,6 @@ interface PreloadItem {
 interface ImageLoader {
   loadedImages: Record<string, Promise<PreloadItem> | PreloadItem>;
   load: (src: string) => Promise<PreloadItem> | PreloadItem;
-  isLoaded: (src: string) => boolean;
 }
 
 const imagePreloader: ImageLoader = {
@@ -30,11 +29,15 @@ const imagePreloader: ImageLoader = {
           imagePreloader.loadedImages[src] = result;
           resolve(result);
         };
+        // A failed image is forgotten, so the next time it is shown it is tried again.
+        img.onerror = () => {
+          delete imagePreloader.loadedImages[src];
+          resolve({ src, success: false });
+        };
       }));
     }
     return imagePreloader.loadedImages[src];
   },
-  isLoaded: (src: string) => !!imagePreloader.loadedImages[src],
 };
 
 export function PreloadedImage(props: PreloadedImageProps) {

@@ -27,23 +27,21 @@ export const pokemonIndexAdapter = createEntityAdapter<PokemonIndexEntity>();
 /**
  *
  */
-export const fetchAllPokemonIndex = createAsyncThunk('pokemonIndex/fetchStatus', async (_) => {
-  // SUGGESTION: instead of utilizing fetch here, consider a query library or request library
+export const fetchAllPokemonIndex = createAsyncThunk('pokemonIndex/fetchStatus', async () => {
   const POKEMON_LIMIT = 2000;
   const response = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=${POKEMON_LIMIT}`);
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`.trim());
+  }
   const responseBody: PokeApiListResponse<PokemonIndexEntity[]> = await response.json();
-  responseBody.results?.map((pokemonIndex) => {
-    pokemonIndex.id = getIdFromUrl(pokemonIndex.url);
-    return pokemonIndex;
-  });
-  const pokemonIndex: PokemonIndexEntity[] = responseBody.results ?? [];
-  return Promise.resolve(pokemonIndex);
+  return (responseBody.results ?? []).map((pokemonIndex) => ({ ...pokemonIndex, id: getIdFromUrl(pokemonIndex.url) }));
 });
 
 export const initialPokemonIndexState: PokemonIndexState = pokemonIndexAdapter.getInitialState({
   loadingStatus: 'not loaded',
   error: '',
-  selected: 1,
+  // 0 until a Pokemon is viewed; the Browse page then starts at #1.
+  selected: 0,
   ids: [],
   entities: {},
 });
@@ -60,6 +58,7 @@ export const pokemonIndexSlice = createSlice({
     builder
       .addCase(fetchAllPokemonIndex.pending, (state: PokemonIndexState) => {
         state.loadingStatus = 'loading';
+        state.error = '';
       })
       .addCase(
         fetchAllPokemonIndex.fulfilled,
@@ -92,16 +91,17 @@ export const selectPokemonIndexIds = createSelector(selectPokemonIndexState, sel
 
 export const selectPokemonIndexEntities = createSelector(selectPokemonIndexState, selectEntities);
 
-export const selectPokemonFromIndexByName = (searchText: string, limit = 25) =>
-  createSelector(selectPokemonIndexState, selectAllPokemonIndex, (state, pokemonIndex) => {
-    const fuse = new Fuse(pokemonIndex, {
+/** One fuzzy-search index over every Pokemon name, built again only when the index changes. */
+export const selectPokemonIndexFuse = createSelector(
+  selectAllPokemonIndex,
+  (pokemonIndex) =>
+    new Fuse(pokemonIndex, {
       keys: ['name'],
       findAllMatches: false,
       threshold: 0.4,
       distance: 3,
-    });
-    return fuse.search(searchText, { limit });
-  });
+    })
+);
 
 export const selectPokemonIndexItemById = (pokemonId: number) =>
   createSelector(selectPokemonIndexEntities, (entities) => {

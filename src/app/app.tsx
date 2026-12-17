@@ -1,29 +1,38 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
+import { Button } from 'react-bootstrap';
 import { useDispatch, useSelector } from 'react-redux';
 import { RouterProvider } from 'react-router/dom';
-import { fetchAllPokemonIndex, selectPokemonIndexItemById } from './pokedex/state/pokemon-index/pokemon-index.slice';
-import type { PokedexDispatch } from './state/root-store';
-import { AnimatePresence } from 'motion/react';
+import { fetchAllPokemonIndex, selectPokemonIndexState } from './pokedex/state/pokemon-index/pokemon-index.slice';
 import { pokedexRouter } from './routing/root-router-config';
+import type { PokedexDispatch } from './state/root-store';
 
 export function App() {
-  // TODO: create initialization hook that won't render until index is available
   const dispatch = useDispatch<PokedexDispatch>();
-  const indexCheck = useSelector(selectPokemonIndexItemById(1));
-  // load all pokemon since PokeApi v2 does not support fuzzy search
+  const { loadingStatus, error } = useSelector(selectPokemonIndexState);
+  // Load the whole index up front: PokeAPI v2 has no fuzzy search.
   useEffect(() => {
     dispatch(fetchAllPokemonIndex());
   }, [dispatch]);
 
-  if (!indexCheck) {
-    return null;
+  if (loadingStatus === 'error') {
+    return (
+      <div className='m-3' role='alert'>
+        <p>The Pokédex could not be loaded from PokeAPI{error ? ` (${error})` : ''}.</p>
+        <Button variant='dark' onClick={() => dispatch(fetchAllPokemonIndex())}>
+          Try again
+        </Button>
+      </div>
+    );
+  }
+  if (loadingStatus !== 'loaded') {
+    return (
+      <div className='m-3' role='status'>
+        Loading the Pokédex…
+      </div>
+    );
   }
 
-  return (
-    <AnimatePresence mode='wait'>
-      <RouterProvider router={pokedexRouter} />
-    </AnimatePresence>
-  );
+  return <RouterProvider router={pokedexRouter} />;
 }
 
 export default App;

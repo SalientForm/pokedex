@@ -1,39 +1,20 @@
 import type { PropsWithChildren } from 'react';
-import { createContext } from 'react';
-import type { Pokemon } from '../../../pokeapi/model';
-import { useFetchEvolutionChainBySpeciesQuery } from '../evolution-chain/evolution-chain.service';
+import { PokemonContext, PokemonStatusContext } from './pokemon-context';
 import { useFetchPokemonByIdQuery } from './pokemon.service';
 
-export const PokemonContext = createContext<Pokemon | undefined>(undefined);
-
 export interface PokemonProviderProps extends PropsWithChildren {
+  /** The Pokemon to provide; 0 or undefined provides none. It is fetched unless already cached. */
   pokemonId?: number;
 }
 
-/**
- * - passing in a pokemon id will provide that pokemon
- * - the value from param will be used if id not passed in
- * -
- * - the pokemon will be fetched of not already
- *
- * @param props
- * @constructor
- */
 export const PokemonProvider = (props: PokemonProviderProps) => {
   const pokemonId = props.pokemonId ?? 0;
+  // `data` keeps the previous Pokemon while the next one loads, which the detail page's image crossfade relies on.
+  const { data: pokemon, isFetching, isError } = useFetchPokemonByIdQuery(pokemonId, { skip: pokemonId === 0 });
 
-  const {
-    data: pokemon$,
-    error: pokemon$Error,
-    isLoading: pokemon$IsLoading,
-  } = useFetchPokemonByIdQuery(pokemonId, { skip: pokemonId === 0 });
-
-  // if id is 0 either no Pokemon was selected, or we wish not to display
-  // if (pokemon$IsLoading || props.pokemonId === 0) {
-  //   return <></>;
-  // } else if (pokemon$Error) {
-  //   return <div>Pokemon fetch error?</div>;
-  // }
-
-  return <PokemonContext.Provider value={pokemon$}>{props.children}</PokemonContext.Provider>;
+  return (
+    <PokemonStatusContext.Provider value={{ isLoading: isFetching && !pokemon, isError }}>
+      <PokemonContext.Provider value={pokemon}>{props.children}</PokemonContext.Provider>
+    </PokemonStatusContext.Provider>
+  );
 };

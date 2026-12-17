@@ -1,7 +1,11 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { PokemonProvider } from './state/pokemon/pokemon-provider';
-import { pokemonIndexActions, selectSelectedPokemonId } from '../pokedex/state/pokemon-index/pokemon-index.slice';
+import {
+  pokemonIndexActions,
+  selectPokemonIndexEntities,
+  selectSelectedPokemonId,
+} from '../pokedex/state/pokemon-index/pokemon-index.slice';
 import type { PokemonViewHistoryEntity } from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
 import { addPokemonViewHistoryItemByPokemonId } from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
 import PokedexViewHistory from '../pokedex/view-history/pokedex-view-history';
@@ -11,32 +15,31 @@ import styles from './pokemon.module.scss';
 import { useNavigate, useParams } from 'react-router';
 import { useDelayNavigate } from '../common/hooks/useDelayNavigate';
 
-/* eslint-disable-next-line */
-export interface PokemonProps {}
-
 /**
- * TODO: change from pokemon to pokemon-detail feature
- *
- * @param props
- * @constructor
+ * The detail page: `/pokemon/detail/:id`, or `/pokemon/detail` for the last viewed Pokemon (#1 before any).
+ * An id that is not in the index goes to `/pokemon/detail`.
  */
-export function Pokemon(props: PokemonProps) {
+export function Pokemon() {
   const { id: pokemonIdUrlParam } = useParams();
   const selectedPokemonId = useSelector(selectSelectedPokemonId);
-  // param value for pokemonId is priority
-  const pokemonId = pokemonIdUrlParam ? parseInt(pokemonIdUrlParam) : (selectedPokemonId ?? 1);
+  const indexEntities = useSelector(selectPokemonIndexEntities);
+  // The id in the URL comes first; it must be a Pokemon in the index.
+  const paramId = pokemonIdUrlParam === undefined ? undefined : Number(pokemonIdUrlParam);
+  const paramIsValid = paramId !== undefined && Number.isInteger(paramId) && indexEntities[paramId] !== undefined;
+  const pokemonId = paramIsValid ? paramId : selectedPokemonId || 1;
   const dispatch = useDispatch<PokedexDispatch>();
   const navigate = useNavigate();
 
   const [delayNavigationStatus] = useDelayNavigate(225, 'pokemon');
 
   useEffect(() => {
+    if (!paramIsValid) {
+      navigate(`/pokemon/detail/${pokemonId}`, { replace: true });
+      return;
+    }
     dispatch(pokemonIndexActions.setSelectedPokemon(pokemonId));
     dispatch(addPokemonViewHistoryItemByPokemonId(pokemonId));
-    if (!pokemonIdUrlParam) {
-      navigate(`/pokemon/detail/${pokemonId}`, { replace: true });
-    }
-  }, [pokemonIdUrlParam, navigate, pokemonId, dispatch]);
+  }, [paramIsValid, navigate, pokemonId, dispatch]);
 
   const onClickViewHistoryItem = (viewHistoryItem: PokemonViewHistoryEntity) => {
     navigate(`/pokemon/detail/${viewHistoryItem.pokemonId}`);

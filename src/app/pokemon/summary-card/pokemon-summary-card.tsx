@@ -1,6 +1,6 @@
 import { memo, useContext } from 'react';
 import { Card } from 'react-bootstrap';
-import { PokemonContext } from '../state/pokemon/pokemon-provider';
+import { PokemonContext } from '../state/pokemon/pokemon-context';
 import PokemonSummaryDetail from './detail/pokemon-summary-detail';
 import styles from './pokemon-summary-card.module.scss';
 

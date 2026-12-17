@@ -3,33 +3,19 @@ import { Badge, Card } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { PreloadedImage } from '../../common/components/preloaded-image/preloaded-image';
-import type { EvolutionChain, Pokemon } from '../../pokeapi/model';
-import { PokemonContext } from '../state/pokemon/pokemon-provider';
+import type { Pokemon } from '../../pokeapi/model';
+import { PokemonContext, PokemonStatusContext } from '../state/pokemon/pokemon-context';
 import styles from './pokemon-detail.module.scss';
 import { selectNextPokemonId, selectPreviousPokemonId } from '../../pokedex/state/pokemon-index/pokemon-index.slice';
-import { useFetchEvolutionChainBySpeciesQuery } from '../state/evolution-chain/evolution-chain.service';
 
 const getAbilities = (pokemon: Pokemon) => {
   return pokemon.abilities
     ?.filter((i) => !i.is_hidden)
-    .map((item, index) => (
-      <Badge key={index} bg='secondary' className={styles[`badge`]}>
+    .map((item) => (
+      <Badge key={item.ability.name} bg='secondary' className={styles[`badge`]}>
         {item.ability.name}
       </Badge>
     ));
-};
-
-const getEvolutionChain = (evolutionChain: EvolutionChain) => {
-  const flatTree = [evolutionChain.chain.species];
-
-  // chainLink.chain.evolves_to
-  //   .map((item, index) => (
-  //     <Badge key={index} bg='secondary' className={styles[`badge`]}>
-  //       {item.species.name}
-  //     </Badge>
-  //   ));
-
-  return <div></div>;
 };
 
 const getBestImage = (pokemon$: Pokemon) => {
@@ -47,14 +33,7 @@ export function PokemonDetail() {
   const nextIndex = useSelector(selectNextPokemonId);
   const previousIndex = useSelector(selectPreviousPokemonId);
 
-  // -- load evolution chain --
-
-  const speciesName = !pokemon$ ? '' : (pokemon$.species.name ?? '');
-  const {
-    data: evolutionChain,
-    error: evolutionChainError,
-    isLoading: evolutionChainIsLoading,
-  } = useFetchEvolutionChainBySpeciesQuery(speciesName, { skip: !pokemon$ });
+  const { isLoading, isError } = useContext(PokemonStatusContext);
 
   const onClickNext = () => {
     navigate(`/pokemon/detail/${nextIndex}`);
@@ -64,11 +43,14 @@ export function PokemonDetail() {
     navigate(`/pokemon/detail/${previousIndex}`, {});
   };
 
-  if (!pokemon$ || !evolutionChain) {
+  if (!pokemon$) {
+    const message = isError ? 'This Pokemon could not be loaded.' : isLoading ? 'Loading…' : '(No pokemon selected.)';
     return (
       <Card className={styles['container']}>
         <div className={styles['title']}>Pokemon Detail</div>
-        <div className={styles['detail-message']}>(No pokemon selected.)</div>
+        <div className={styles['detail-message']} role={isError ? 'alert' : 'status'}>
+          {message}
+        </div>
       </Card>
     );
   }
@@ -95,7 +77,6 @@ export function PokemonDetail() {
             <span className={styles['pokemon-detail-title']}>Abilities</span>
             <div className={`${styles['detail-abilities']}`}>{getAbilities(pokemon$)}</div>
           </div>
-          <div className={styles['evolution-chain']}>{getEvolutionChain(evolutionChain)}</div>
         </div>
         <div onClick={onClickNext} className={`${styles['increment']} ${styles['next']}`}>
           <i className='bi bi-chevron-right'></i>

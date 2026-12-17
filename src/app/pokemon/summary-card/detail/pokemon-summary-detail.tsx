@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { Badge } from 'react-bootstrap';
 import type { Pokemon } from '../../../pokeapi/model';
-import { PokemonContext } from '../../state/pokemon/pokemon-provider';
+import { PokemonContext } from '../../state/pokemon/pokemon-context';
 import styles from './pokemon-summary-detail.module.scss';
 
 const getAbilities = (pokemon: Pokemon) => {
@@ -9,7 +9,7 @@ const getAbilities = (pokemon: Pokemon) => {
     <div className={`${styles['abilities']}`}>
       {pokemon?.abilities
         ?.filter((i) => !i.is_hidden)
-        .map((item, index) => (
+        .map((item) => (
           <Badge key={item.ability.name} bg='secondary' className={styles[`badge`]}>
             {item.ability.name}
           </Badge>

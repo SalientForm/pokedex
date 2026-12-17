@@ -2,7 +2,7 @@ import { useLocalStorageState } from '../../../common/hooks/useLocalStorageState
 import type { PokedexSearchFormModel } from './pokedex-search-form.model';
 import styles from './pokedex-search-form.module.scss';
 import { Form } from 'react-bootstrap';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 export interface PokedexSearchFormProps {
   handlePokemonSearch: (searchText: string) => void;
@@ -13,26 +13,18 @@ const debounceTime = 250;
 
 export function PokedexSearchForm(props: PokedexSearchFormProps) {
   const [formData, setFormData] = useLocalStorageState<PokedexSearchFormModel>(componentGuid, { searchText: '' });
-  const [updateTimeout, setUpdateTimeout] = useState<ReturnType<typeof setTimeout>>();
+  // What a stored value holds is not checked by the hook; anything but text starts empty.
+  const searchText = typeof formData?.searchText === 'string' ? formData.searchText : '';
   const updateFormData = (formUpdateData: Partial<PokedexSearchFormModel>) => {
-    setFormData({ ...formData, ...formUpdateData });
+    setFormData({ searchText, ...formUpdateData });
   };
+  const { handlePokemonSearch } = props;
 
+  // Search once typing pauses, with the text trimmed; the box keeps what was typed, spaces included.
   useEffect(() => {
-    if (updateTimeout) {
-      clearTimeout(updateTimeout);
-    }
-    setUpdateTimeout(
-      setTimeout(() => {
-        props.handlePokemonSearch(formData.searchText);
-      }, debounceTime)
-    );
-    return () => {
-      if (updateTimeout) {
-        clearTimeout(updateTimeout);
-      }
-    };
-  }, [formData.searchText]);
+    const timeout = setTimeout(() => handlePokemonSearch(searchText.trim()), debounceTime);
+    return () => clearTimeout(timeout);
+  }, [searchText, handlePokemonSearch]);
 
   return (
     <div className={styles['container']}>
@@ -41,10 +33,10 @@ export function PokedexSearchForm(props: PokedexSearchFormProps) {
           <Form.Control
             type='text'
             onChange={(event) => {
-              updateFormData({ searchText: event.target.value.trim() });
+              updateFormData({ searchText: event.target.value });
             }}
             placeholder='Enter search text'
-            value={formData.searchText}
+            value={searchText}
           />
         </Form.Group>
       </Form>

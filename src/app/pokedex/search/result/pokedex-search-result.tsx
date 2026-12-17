@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Card } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { PokemonProvider } from '../../../pokemon/state/pokemon/pokemon-provider';
 import PokemonSummaryCard from '../../../pokemon/summary-card/pokemon-summary-card';
-import { selectPokemonFromIndexByName } from '../../state/pokemon-index/pokemon-index.slice';
+import { selectPokemonIndexFuse } from '../../state/pokemon-index/pokemon-index.slice';
 import styles from './pokedex-search-result.module.scss';
 
 export interface PokedexSearchResultProps {
@@ -13,7 +13,8 @@ export interface PokedexSearchResultProps {
 
 export function PokedexSearchResult(props: PokedexSearchResultProps) {
   const navigate = useNavigate();
-  const searchResults$ = useSelector(selectPokemonFromIndexByName(props.searchText));
+  const fuse = useSelector(selectPokemonIndexFuse);
+  const searchResults$ = useMemo(() => fuse.search(props.searchText, { limit: 25 }), [fuse, props.searchText]);
 
   const handleClickPokemonCard = useCallback(
     (pokemonId: number) => {

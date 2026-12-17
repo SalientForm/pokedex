@@ -5,7 +5,7 @@ import type { DefaultLayoutProps, MenuItemConfig } from '../default-layout.model
 import styles from './header.module.scss';
 
 export function Header(props: PropsWithChildren<DefaultLayoutProps>) {
-  const { appTitle, menuItems, links } = props;
+  const { appTitle, links } = props;
   const navigate = useNavigate();
   const onClickLink = (path: string) => {
     navigate(path);
