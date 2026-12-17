@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { unstable_useBlocker as useBlocker } from 'react-router';
+import { useBlocker } from 'react-router';
 
 export function useDelayNavigate(delay = 500, urlBase: string) {
   const [status, setStatus] = useState<'idle' | 'pending' | 'complete'>('idle');
-  const exitTimeoutId = useRef<NodeJS.Timeout | undefined>();
+  const exitTimeoutId = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const blocker = useBlocker(({ nextLocation }) => {
     // !exitTimeoutId.current "once timeout has started, do not block any subsequent navigations"
     // TODO: is it possible to simply retarget subsequent navigations?

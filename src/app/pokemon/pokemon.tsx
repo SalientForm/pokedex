@@ -1,21 +1,17 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { PokemonProvider } from './state/pokemon/pokemon-provider';
 import { pokemonIndexActions, selectSelectedPokemonId } from '../pokedex/state/pokemon-index/pokemon-index.slice';
+import type {
+  PokemonViewHistoryEntity} from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
 import {
-  addPokemonViewHistoryItemByPokemonId,
-  PokemonViewHistoryEntity,
+  addPokemonViewHistoryItemByPokemonId
 } from '../pokedex/state/pokemon-view-history/pokemon-view-history.slice';
 import PokedexViewHistory from '../pokedex/view-history/pokedex-view-history';
-import { PokedexDispatch } from '../state/root-store';
+import type { PokedexDispatch } from '../state/root-store';
 import PokemonDetail from './detail/pokemon-detail';
 import styles from './pokemon.module.scss';
 import { useNavigate, useParams } from 'react-router';
-import {
-  unstable_useBlocker as useBlocker,
-  unstable_Blocker as Blocker,
-  unstable_BlockerFunction as BlockerFunction,
-} from 'react-router';
 import { useDelayNavigate } from '../common/hooks/useDelayNavigate';
 
 /* eslint-disable-next-line */

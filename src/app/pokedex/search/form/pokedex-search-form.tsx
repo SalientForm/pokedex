@@ -1,9 +1,8 @@
-import { TimeoutId } from '@reduxjs/toolkit/dist/query/core/buildMiddleware/types';
 import { useLocalStorageState } from '../../../common/hooks/useLocalStorageState';
-import { PokedexSearchFormModel } from './pokedex-search-form.model';
+import type { PokedexSearchFormModel } from './pokedex-search-form.model';
 import styles from './pokedex-search-form.module.scss';
 import { Form } from 'react-bootstrap';
-import { FormEventHandler, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export interface PokedexSearchFormProps {
   handlePokemonSearch: (searchText: string) => void;
@@ -14,7 +13,7 @@ const debounceTime = 250;
 
 export function PokedexSearchForm(props: PokedexSearchFormProps) {
   const [formData, setFormData] = useLocalStorageState<PokedexSearchFormModel>(componentGuid, { searchText: '' });
-  const [updateTimeout, setUpdateTimeout] = useState<TimeoutId>();
+  const [updateTimeout, setUpdateTimeout] = useState<ReturnType<typeof setTimeout>>();
   const updateFormData = (formUpdateData: Partial<PokedexSearchFormModel>) => {
     setFormData({ ...formData, ...formUpdateData });
   };

@@ -1,6 +1,6 @@
 import { useContext } from 'react';
 import { Badge } from 'react-bootstrap';
-import { Pokemon } from '../../../pokeapi/model';
+import type { Pokemon } from '../../../pokeapi/model';
 import { PokemonContext } from '../../state/pokemon/pokemon-provider';
 import styles from './pokemon-summary-detail.module.scss';
 

@@ -1,7 +1,8 @@
 import styles from './pokedex-view-history.module.scss';
 import { useSelector } from 'react-redux';
+import type {
+  PokemonViewHistoryEntity} from '../state/pokemon-view-history/pokemon-view-history.slice';
 import {
-  PokemonViewHistoryEntity,
   selectAllPokemonViewHistory,
 } from '../state/pokemon-view-history/pokemon-view-history.slice';
 import PokemonViewHistoryItem from './item/pokemon-view-history-item';

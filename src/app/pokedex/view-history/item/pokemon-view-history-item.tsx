@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useFetchEvolutionChainBySpeciesQuery } from '../../../pokemon/state/evolution-chain/evolution-chain.service';
 import { useFetchPokemonByIdQuery } from '../../../pokemon/state/pokemon/pokemon.service';
-import { PokemonViewHistoryEntity } from '../../state/pokemon-view-history/pokemon-view-history.slice';
+import type { PokemonViewHistoryEntity } from '../../state/pokemon-view-history/pokemon-view-history.slice';
 import styles from './pokemon-view-history-item.module.scss';
 
 export interface ViewHistoryItemProps {

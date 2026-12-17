@@ -1,5 +1,6 @@
-import { createApi, fetchBaseQuery, FetchBaseQueryError } from '@reduxjs/toolkit/dist/query/react';
-import { EvolutionChain, PokemonSpecies } from '../../../pokeapi/model';
+import type { FetchBaseQueryError } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import type { EvolutionChain, PokemonSpecies } from '../../../pokeapi/model';
 
 export const pokemonEvolutionChainApi = createApi({
   reducerPath: 'pokemonEvolutionChainApi',

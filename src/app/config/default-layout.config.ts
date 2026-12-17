@@ -1,4 +1,4 @@
-import { DefaultLayoutProps } from '../layout/default-layout.model';
+import type { DefaultLayoutProps } from '../layout/default-layout.model';
 
 export const defaultLayoutConfig: DefaultLayoutProps = {
   appTitle: 'Pokédex',

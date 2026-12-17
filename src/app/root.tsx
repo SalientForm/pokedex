@@ -2,7 +2,7 @@ import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router';
 import DefaultLayout from './layout/default-layout';
 import { defaultLayoutConfig } from './config/default-layout.config';
 import React, { useCallback } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 
 export function Root() {

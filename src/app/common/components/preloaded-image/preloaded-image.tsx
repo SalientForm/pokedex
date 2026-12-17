@@ -39,8 +39,8 @@ const imagePreloader: ImageLoader = {
 
 export function PreloadedImage(props: PreloadedImageProps) {
   const [currentIsLoaded, setCurrentIsLoaded] = useState(false);
-  const currentImageProps= useRef<PreloadedImageProps>();
-  const previousImageProps = useRef<PreloadedImageProps>();
+  const currentImageProps= useRef<PreloadedImageProps | undefined>(undefined);
+  const previousImageProps = useRef<PreloadedImageProps | undefined>(undefined);
 
   const listenToPromise = (result: Promise<PreloadItem>) => {
     setCurrentIsLoaded(false);

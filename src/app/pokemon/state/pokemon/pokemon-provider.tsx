@@ -1,5 +1,6 @@
-import { createContext, PropsWithChildren } from 'react';
-import { Pokemon } from '../../../pokeapi/model';
+import type { PropsWithChildren } from 'react';
+import { createContext } from 'react';
+import type { Pokemon } from '../../../pokeapi/model';
 import { useFetchEvolutionChainBySpeciesQuery } from '../evolution-chain/evolution-chain.service';
 import { useFetchPokemonByIdQuery } from './pokemon.service';
 

@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { RouterProvider } from 'react-router';
+import { RouterProvider } from 'react-router/dom';
 import { fetchAllPokemonIndex, selectPokemonIndexItemById } from './pokedex/state/pokemon-index/pokemon-index.slice';
-import { PokedexDispatch } from './state/root-store';
-import { AnimatePresence } from 'framer-motion';
+import type { PokedexDispatch } from './state/root-store';
+import { AnimatePresence } from 'motion/react';
 import { pokedexRouter } from './routing/root-router-config';
 
 export function App() {

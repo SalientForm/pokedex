@@ -5,7 +5,7 @@ import PokemonSummaryCard from '../pokemon/summary-card/pokemon-summary-card';
 import styles from './pokedex.module.scss';
 import PokedexSearch from './search/pokedex-search';
 import { selectSelectedPokemonId } from './state/pokemon-index/pokemon-index.slice';
-import { PokemonViewHistoryEntity } from './state/pokemon-view-history/pokemon-view-history.slice';
+import type { PokemonViewHistoryEntity } from './state/pokemon-view-history/pokemon-view-history.slice';
 import PokedexViewHistory from './view-history/pokedex-view-history';
 import { useEffect } from 'react';
 import {useDelayNavigate} from "../common/hooks/useDelayNavigate";

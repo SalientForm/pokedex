@@ -1,12 +1,13 @@
+import type {
+  EntityState,
+  PayloadAction} from '@reduxjs/toolkit';
 import {
   createAsyncThunk,
   createEntityAdapter,
   createSelector,
-  createSlice,
-  EntityState,
-  PayloadAction,
+  createSlice
 } from '@reduxjs/toolkit';
-import { PokedexFeatureState } from '../../../state/pokedex-feature-state';
+import type { PokedexFeatureState } from '../../../state/pokedex-feature-state';
 import { selectPokemonIndexItemById } from '../pokemon-index/pokemon-index.slice';
 
 export const POKEMON_VIEW_HISTORY_FEATURE_KEY = 'pokemonViewHistory';
@@ -18,7 +19,7 @@ export interface PokemonViewHistoryEntity {
   viewTimestamp: number;
 }
 
-export type PokemonViewHistoryState = EntityState<PokemonViewHistoryEntity>;
+export type PokemonViewHistoryState = EntityState<PokemonViewHistoryEntity, string>;
 
 export const pokemonViewHistoryAdapter = createEntityAdapter<PokemonViewHistoryEntity>();
 

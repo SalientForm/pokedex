@@ -3,7 +3,7 @@ import { Badge, Card } from 'react-bootstrap';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { PreloadedImage } from '../../common/components/preloaded-image/preloaded-image';
-import {EvolutionChain, Pokemon} from '../../pokeapi/model';
+import type {EvolutionChain, Pokemon} from '../../pokeapi/model';
 import { PokemonContext } from '../state/pokemon/pokemon-provider';
 import styles from './pokemon-detail.module.scss';
 import { selectNextPokemonId, selectPreviousPokemonId } from '../../pokedex/state/pokemon-index/pokemon-index.slice';

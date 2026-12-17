@@ -17,7 +17,6 @@ export const rootStore = configureStore({
     [pokemonApi.reducerPath]: pokemonApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(pokemonApi.middleware).concat(pokemonEvolutionChainApi.middleware),
-  devTools: process.env.NODE_ENV !== 'production',
-  enhancers: [],
+    getDefaultMiddleware({ serializableCheck: false }).concat(pokemonApi.middleware, pokemonEvolutionChainApi.middleware),
+  devTools: import.meta.env.DEV,
 });

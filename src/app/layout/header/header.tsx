@@ -1,7 +1,7 @@
-import { PropsWithChildren } from 'react';
+import type { PropsWithChildren } from 'react';
 import { Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
-import { DefaultLayoutProps, MenuItemConfig } from '../default-layout.model';
+import type { DefaultLayoutProps, MenuItemConfig } from '../default-layout.model';
 import styles from './header.module.scss';
 
 export function Header(props: PropsWithChildren<DefaultLayoutProps>) {

@@ -1,15 +1,16 @@
+import type {
+  EntityState,
+  PayloadAction} from '@reduxjs/toolkit';
 import {
   createAsyncThunk,
   createEntityAdapter,
   createSelector,
-  createSlice,
-  EntityState,
-  PayloadAction,
+  createSlice
 } from '@reduxjs/toolkit';
 import Fuse from 'fuse.js';
 import { getIdFromUrl } from '../../../common/helpers';
-import { PokeApiListResponse } from '../../../state/pokeapi.model';
-import { PokedexFeatureState } from '../../../state/pokedex-feature-state';
+import type { PokeApiListResponse } from '../../../state/pokeapi.model';
+import type { PokedexFeatureState } from '../../../state/pokedex-feature-state';
 
 export const POKEMON_INDEX_FEATURE_KEY = 'pokemonIndex';
 
@@ -22,7 +23,7 @@ export interface PokemonIndexEntity {
   url: string;
 }
 
-export interface PokemonIndexState extends EntityState<PokemonIndexEntity> {
+export interface PokemonIndexState extends EntityState<PokemonIndexEntity, number> {
   loadingStatus: 'not loaded' | 'loading' | 'loaded' | 'error';
   error: string;
   selected: number;
@@ -106,7 +107,7 @@ export const selectPokemonFromIndexByName = (searchText: string, limit = 25) =>
       threshold: 0.4,
       distance: 3,
     });
-    return fuse.search<PokemonIndexEntity>(searchText, { limit });
+    return fuse.search(searchText, { limit });
   });
 
 export const selectPokemonIndexItemById = (pokemonId: number) =>

@@ -1,5 +1,5 @@
-import { APIResource, Description, MachineVersionDetail, Name, NamedAPIResource, VerboseEffect } from '../Common';
-import { AbilityEffectChange } from '../Pokemon';
+import type { APIResource, Description, MachineVersionDetail, Name, NamedAPIResource, VerboseEffect } from '../Common';
+import type { AbilityEffectChange } from '../Pokemon';
 
 /**
  * ## Move Target
