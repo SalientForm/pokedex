@@ -5,7 +5,5 @@
 /test-results
 pnpm-lock.yaml
 /.worktrees
-# Generated PokeAPI data
-src/app/pokemon/state/pokemon/pokemon.seed.ts
 # Markdown is wrapped and laid out by hand (Workspace Wayfinder formats)
 *.md
