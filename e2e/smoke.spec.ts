@@ -34,8 +34,9 @@ test('search cards show their Pokemon without fetching any of them', async ({ pa
     }
   });
   await page.goto('/pokedex/search');
-  await page.getByPlaceholder('Enter search text').fill('saur');
-  await expect(page.getByRole('img', { name: 'bulbasaur' })).toHaveAttribute('src', /\/sprites\/pokemon\/1\.png$/);
+  await page.getByPlaceholder('Enter search text').fill('ivy');
+  await expect(page.locator('.card .card img')).toHaveCount(1);
+  await expect(page.getByRole('img', { name: 'ivysaur' })).toHaveAttribute('src', /\/sprites\/pokemon\/2\.png$/);
   await page.waitForLoadState('networkidle');
   expect(detailRequests).toEqual([]);
 });
@@ -160,4 +161,59 @@ test('a second click during the exit animation leaves the page visible', async (
   await page.locator('[title="pikachu #0025"]').click();
   await page.waitForTimeout(800);
   await expect.poll(shownOpacity).toBe(1);
+});
+
+/** Watches every result card, frame by frame, from before the page loads: which ones showed, and any that dimmed. */
+const watchCards = (page: Page) =>
+  page.addInitScript(() => {
+    const watched = { names: [] as string[], dimmed: [] as string[] };
+    Object.assign(window, { watched });
+    const opacities = new Map<Element, number>();
+    const tick = () => {
+      for (const image of document.querySelectorAll('.card .card img')) {
+        const card = image.closest('.card') as Element;
+        const name = image.getAttribute('alt') ?? '';
+        const opacity = Number(getComputedStyle(card).opacity);
+        if (!watched.names.includes(name)) {
+          watched.names.push(name);
+        }
+        if (opacity < (opacities.get(card) ?? 0) - 0.01) {
+          watched.dimmed.push(`${name}: ${opacities.get(card)} to ${opacity}`);
+        }
+        opacities.set(card, opacity);
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+type Watched = { names: string[]; dimmed: string[] };
+const watchedCards = (page: Page) => page.evaluate(() => (window as unknown as { watched: Watched }).watched);
+
+test('a result card fades in once, though more typing moves it', async ({ page }) => {
+  await watchCards(page);
+  await page.goto('/pokedex/search');
+  const search = page.getByPlaceholder('Enter search text');
+  const namesShown = () =>
+    page.locator('.card .card img').evaluateAll((images) => images.map((image) => image.getAttribute('alt')));
+  const all = ['bulbasaur', 'ivysaur', 'venusaur', 'pikachu', 'eevee'];
+  // Venusaur and Eevee swap places each time, so React moves one of them: first mid-fade, then fully shown.
+  await expect.poll(namesShown).toEqual(all);
+  await search.fill('e');
+  await expect.poll(namesShown).toEqual(['eevee', 'venusaur']);
+  await page.waitForTimeout(1200);
+  await search.fill('');
+  await expect.poll(namesShown).toEqual(all);
+  await page.waitForTimeout(300);
+  expect((await watchedCards(page)).dimmed).toEqual([]);
+});
+
+test('a saved search shows its own results from the start', async ({ page }) => {
+  await page.goto('/pokedex/search');
+  await page.getByPlaceholder('Enter search text').fill('pikachu');
+  await expect(page.locator('.card .card img')).toHaveCount(1);
+  await watchCards(page);
+  await page.reload();
+  await expect(page.getByText('pikachu', { exact: true })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect((await watchedCards(page)).names).toEqual(['pikachu']);
 });

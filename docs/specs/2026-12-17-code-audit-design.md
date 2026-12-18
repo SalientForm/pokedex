@@ -34,6 +34,7 @@ Prettier, 22 unit tests, build, 18 smoke tests on the build and the dev server).
 | F11 | Tests replaced the shared store's `dispatch` without restoring it, and mocked a file that does not exist. | Spies restored, and the mock names the real file. New tests cover F1, F3, F4 and F6 |
 | F12 | The PokeAPI types were copied from pokenode-ts (MIT) without its licence. | Its licence is kept beside them |
 | F13 | Unused: the `.eot` fonts, `icons.*`, and the two seed files (388 KB). `notes.log` was tracked but ignored by a pattern that never matched. | Removed; the notes became `docs/TODO.md` (POK-1 to POK-5) |
+| F14 | Found in UAT: result cards faded in, vanished and faded in again. As typing reordered the results, React moved the cards, and the browser restarts a CSS animation on a moved element. Also, the page first searched for nothing, and for the saved text 250 ms later. | Cards fade in with motion, which a move does not restart, and the saved search is the first one shown. Smoke tests watch every frame for both |
 
 ## For decision (POK-M2.2)
 

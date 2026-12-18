@@ -7,9 +7,10 @@
   justify-items: center;
   justify-content: center;
   transform: scale(1);
-  transition: all 0.3s ease-in-out;
-  animation: fadeIn 1000ms;
-  opacity: 1;
+  // Not `all`: motion fades the card in through its opacity.
+  transition:
+    transform 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
   background-color: #aaaaaa;
   cursor: pointer;
   padding: 0 0 1rem 0;
@@ -20,21 +21,14 @@
   text-align: center;
 }
 
-@keyframes fadeIn {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
 .rolloverEffect {
   background-color: #dfdfdf;
 }
 
 .rolloverEffect:hover {
-  transition: all 0.15s ease-out;
+  transition:
+    transform 0.15s ease-out,
+    background-color 0.15s ease-out;
   transform: scale(1.075);
   background-color: #ffffff;
 }
