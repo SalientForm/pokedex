@@ -48,7 +48,7 @@ export function Pokemon() {
   return (
     <div className={`${styles['container']}` + (delayNavigationStatus === 'pending' ? ` ${styles['exit']}` : ``)}>
       <PokemonProvider pokemonId={pokemonId}>
-        <PokemonDetail></PokemonDetail>
+        <PokemonDetail pokemonId={pokemonId} />
       </PokemonProvider>
       <div className='flex-grow-0 d-flex flex-column'>
         <PokedexViewHistory onClickViewHistoryItem={onClickViewHistoryItem}></PokedexViewHistory>

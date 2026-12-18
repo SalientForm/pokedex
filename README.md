@@ -43,4 +43,5 @@ The project's block is 4310-4319: 4310 is the dev server, and 4314 is held for t
 
 React 19, Redux Toolkit 2 with RTK Query, React Router 8, motion, react-bootstrap with Bootstrap 5.3 and Sass, and
 fuse.js for fuzzy search. Built with Vite 8. The full index of Pokemon is loaded up front, because PokeAPI has no
-fuzzy search. Styles are CSS modules.
+fuzzy search. PokeAPI responses are kept in the browser's Cache Storage for a week, and longer while PokeAPI cannot be
+reached (`src/app/pokeapi/pokeapi-fetch.ts`); to start fresh, clear the site's data. Styles are CSS modules.

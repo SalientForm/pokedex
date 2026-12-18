@@ -10,10 +10,10 @@ export interface PokemonProviderProps extends PropsWithChildren {
 export const PokemonProvider = (props: PokemonProviderProps) => {
   const pokemonId = props.pokemonId ?? 0;
   // `data` keeps the previous Pokemon while the next one loads, which the detail page's image crossfade relies on.
-  const { data: pokemon, isFetching, isError } = useFetchPokemonByIdQuery(pokemonId, { skip: pokemonId === 0 });
+  const { data: pokemon, isError } = useFetchPokemonByIdQuery(pokemonId, { skip: pokemonId === 0 });
 
   return (
-    <PokemonStatusContext.Provider value={{ isLoading: isFetching && !pokemon, isError }}>
+    <PokemonStatusContext.Provider value={{ isError }}>
       <PokemonContext.Provider value={pokemon}>{props.children}</PokemonContext.Provider>
     </PokemonStatusContext.Provider>
   );

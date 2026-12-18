@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { useFetchPokemonByIdQuery } from '../../../pokemon/state/pokemon/pokemon.service';
+import { formatPokemonNumber } from '../../../common/helpers';
+import { getSpriteUrl } from '../../../pokemon/sprite/sprite-url';
 import type { PokemonViewHistoryEntity } from '../../state/pokemon-view-history/pokemon-view-history.slice';
 import styles from './pokemon-view-history-item.module.scss';
 
@@ -8,37 +8,20 @@ export interface ViewHistoryItemProps {
   onClick: (viewHistoryItem: PokemonViewHistoryEntity) => void;
 }
 
-const getTitle = (viewHistoryItem: PokemonViewHistoryEntity) =>
-  `${viewHistoryItem.name} #${viewHistoryItem.pokemonId.toString().padStart(4, '0')}`;
-
-export function PokemonViewHistoryItem(props: ViewHistoryItemProps) {
-  const { data: pokemon$ } = useFetchPokemonByIdQuery(props.viewHistoryItem.pokemonId);
-  const [backgroundStyle, setBackgroundStyle] = useState<Record<string, string>>({ background: 'none' });
-
-  // The sprite slides in shortly after the item appears; until there is one, there is no background.
-  useEffect(() => {
-    const sprite = pokemon$?.sprites?.front_default;
-    if (!sprite) {
-      return;
-    }
-    const timeout = setTimeout(() => {
-      setBackgroundStyle({
-        backgroundImage: `url("${sprite}")`,
-        backgroundPosition: 'top -20px right -15px',
-        backgroundRepeat: 'no-repeat',
-      });
-    }, 125);
-    return () => clearTimeout(timeout);
-  }, [pokemon$]);
+export function PokemonViewHistoryItem({ viewHistoryItem, onClick }: ViewHistoryItemProps) {
+  const title = `${viewHistoryItem.name} ${formatPokemonNumber(viewHistoryItem.pokemonId)}`;
 
   return (
-    <div
-      onClick={() => props.onClick(props.viewHistoryItem)}
-      title={getTitle(props.viewHistoryItem)}
-      className={styles['container']}
-    >
-      <div className={styles['text']}>{getTitle(props.viewHistoryItem)}</div>
-      <div className={styles['container-background']} style={backgroundStyle}></div>
+    <div onClick={() => onClick(viewHistoryItem)} title={title} className={styles['container']}>
+      <div className={styles['text']}>{title}</div>
+      <div
+        className={styles['container-background']}
+        style={{
+          backgroundImage: `url("${getSpriteUrl(viewHistoryItem.pokemonId)}")`,
+          backgroundPosition: 'top -20px right -15px',
+          backgroundRepeat: 'no-repeat',
+        }}
+      ></div>
     </div>
   );
 }

@@ -1,41 +1,17 @@
-import { useContext } from 'react';
-import { Badge } from 'react-bootstrap';
-import type { Pokemon } from '../../../pokeapi/model';
-import { PokemonContext } from '../../state/pokemon/pokemon-context';
+import { formatPokemonNumber } from '../../../common/helpers';
+import type { PokemonIndexEntity } from '../../../pokedex/state/pokemon-index/pokemon-index.slice';
+import PokemonSprite from '../../sprite/pokemon-sprite';
 import styles from './pokemon-summary-detail.module.scss';
 
-const getAbilities = (pokemon: Pokemon) => {
-  return (
-    <div className={`${styles['abilities']}`}>
-      {pokemon?.abilities
-        ?.filter((i) => !i.is_hidden)
-        .map((item) => (
-          <Badge key={item.ability.name} bg='secondary' className={styles[`badge`]}>
-            {item.ability.name}
-          </Badge>
-        ))}
-    </div>
-  );
-};
-
-export function PokemonSummaryDetail(props: { title?: string }) {
-  const pokemon$ = useContext(PokemonContext);
-
-  if (!pokemon$) {
-    return <div className={styles['message']}>(No pokemon selected.)</div>;
-  }
-
+/** Sprite, name and number: all known from the index, so nothing is fetched for them. */
+export function PokemonSummaryDetail({ pokemon }: { pokemon: PokemonIndexEntity }) {
   return (
     <div className={styles['container']}>
-      {props.title ? <div className={styles['card-title']}>{props.title}</div> : ''}
-      <div className={styles['primary-image']}>
-        {pokemon$?.sprites?.front_default ? <img alt={pokemon$.name} src={pokemon$?.sprites?.front_default} /> : null}
+      <PokemonSprite key={pokemon.id} pokemonId={pokemon.id} name={pokemon.name} />
+      <div className={styles['card-title']}>
+        <div className={styles['name']}>{pokemon.name}</div>
+        <div>{formatPokemonNumber(pokemon.id)}</div>
       </div>
-      <div className={`${styles['card-title']}`}>
-        <div className={`${styles['name']}`}>{`${pokemon$.name}`}</div>
-        <div>{`#${pokemon$?.id.toString().padStart(4, '0')}`}</div>
-      </div>
-      <div className={`${styles['abilities']}`}>{getAbilities(pokemon$)}</div>
     </div>
   );
 }

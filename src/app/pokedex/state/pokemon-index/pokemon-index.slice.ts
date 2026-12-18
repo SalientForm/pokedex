@@ -2,6 +2,7 @@ import type { EntityState, PayloadAction } from '@reduxjs/toolkit';
 import { createAsyncThunk, createEntityAdapter, createSelector, createSlice } from '@reduxjs/toolkit';
 import Fuse from 'fuse.js';
 import { getIdFromUrl } from '../../../common/helpers';
+import { POKEMON_INDEX_URL, pokeApiFetch } from '../../../pokeapi/pokeapi-fetch';
 import type { PokeApiListResponse } from '../../../state/pokeapi.model';
 import type { PokedexFeatureState } from '../../../state/pokedex-feature-state';
 
@@ -28,8 +29,7 @@ export const pokemonIndexAdapter = createEntityAdapter<PokemonIndexEntity>();
  *
  */
 export const fetchAllPokemonIndex = createAsyncThunk('pokemonIndex/fetchStatus', async () => {
-  const POKEMON_LIMIT = 2000;
-  const response = await fetch(`https://pokeapi.co/api/v2/pokemon/?offset=0&limit=${POKEMON_LIMIT}`);
+  const response = await pokeApiFetch(POKEMON_INDEX_URL);
   if (!response.ok) {
     throw new Error(`${response.status} ${response.statusText}`.trim());
   }

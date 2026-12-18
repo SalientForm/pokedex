@@ -1,23 +1,14 @@
-import { render } from '@testing-library/react';
-import { Provider } from 'react-redux';
-import { rootStore } from '../../../state/root-store';
-import PokemonViewHistoryItem from './pokemon-view-history-item';
+import { fireEvent, render, screen } from '@testing-library/react';
 import type { PokemonViewHistoryEntity } from '../../state/pokemon-view-history/pokemon-view-history.slice';
+import PokemonViewHistoryItem from './pokemon-view-history-item';
 
-const mockViewHistoryItem: PokemonViewHistoryEntity = {
-  id: 'id',
-  name: 'name',
-  viewTimestamp: 123456,
-  pokemonId: 1,
-};
+const item: PokemonViewHistoryEntity = { id: '25', name: 'pikachu', viewTimestamp: 123456, pokemonId: 25 };
 
-describe('ViewHistoryItem', () => {
-  it('should render successfully', () => {
-    const { baseElement } = render(
-      <Provider store={rootStore}>
-        <PokemonViewHistoryItem onClick={() => ({})} viewHistoryItem={mockViewHistoryItem} />
-      </Provider>
-    );
-    expect(baseElement).toBeTruthy();
+describe('PokemonViewHistoryItem', () => {
+  it('shows the name and number, and passes the item when clicked', () => {
+    const onClick = vi.fn();
+    render(<PokemonViewHistoryItem onClick={onClick} viewHistoryItem={item} />);
+    fireEvent.click(screen.getByText('pikachu #0025'));
+    expect(onClick).toHaveBeenCalledWith(item);
   });
 });

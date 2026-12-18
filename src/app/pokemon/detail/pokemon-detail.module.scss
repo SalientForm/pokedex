@@ -122,6 +122,31 @@ $colorDark: 150;
   width: 100%;
 }
 
+.detail-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+
+.image-placeholder {
+  display: block;
+  box-sizing: border-box;
+  width: 70%;
+  aspect-ratio: 1;
+  margin: 15% auto;
+  border-radius: 50%;
+}
+
+.badge-placeholder {
+  width: 8rem;
+  height: 2.25rem;
+  margin: 0.125rem;
+  border-radius: 5px;
+}
+
 .detail-message {
   margin: 0.5rem 0 0.5rem 0;
 }

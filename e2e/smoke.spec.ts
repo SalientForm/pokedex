@@ -26,6 +26,55 @@ test('a fuzzy search finds a Pokemon, and its card opens the detail page', async
   await expect(page.getByText('static', { exact: true })).toBeVisible();
 });
 
+test('search cards show their Pokemon without fetching any of them', async ({ page }) => {
+  const detailRequests: string[] = [];
+  page.on('request', (request) => {
+    if (/\/api\/v2\/pokemon\/\d+/.test(request.url())) {
+      detailRequests.push(request.url());
+    }
+  });
+  await page.goto('/pokedex/search');
+  await page.getByPlaceholder('Enter search text').fill('saur');
+  await expect(page.getByRole('img', { name: 'bulbasaur' })).toHaveAttribute('src', /\/sprites\/pokemon\/1\.png$/);
+  await page.waitForLoadState('networkidle');
+  expect(detailRequests).toEqual([]);
+});
+
+test('what was loaded once survives a reload, with PokeAPI down', async ({ page }) => {
+  await page.goto('/pokemon/detail/25');
+  await expect(page.getByText('static', { exact: true })).toBeVisible();
+  // Kept just after the response is used: wait for both the index and the Pokemon.
+  const keptCount = () => page.evaluate(async () => (await (await caches.open('pokedex-pokeapi-v1')).keys()).length);
+  await expect.poll(keptCount).toBe(2);
+  await page.route('https://pokeapi.co/**', (route) => route.abort());
+  await page.reload();
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await expect(page.getByText('static', { exact: true })).toBeVisible();
+});
+
+test('the detail page shows the name and a placeholder while loading, and moves on from a failure', async ({
+  page,
+}) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('https://pokeapi.co/api/v2/pokemon/25', async (route) => {
+    await held;
+    await route.fallback();
+  });
+  await page.route('https://pokeapi.co/api/v2/pokemon/133', (route) => route.fulfill({ status: 503, body: '' }));
+  await page.goto('/pokemon/detail/25');
+  await expect(detailTitle(page)).toHaveText('pikachu #0025');
+  await expect(page.getByRole('status')).toHaveText(/Loading/);
+  release();
+  await expect(page.getByText('static', { exact: true })).toBeVisible();
+  await page.locator('i.bi-chevron-right').click();
+  await expect(page.getByRole('alert')).toHaveText('This Pokemon could not be loaded.');
+  await expect(detailTitle(page)).toHaveText('eevee #0133');
+  await page.locator('i.bi-chevron-right').click();
+  await expect(detailTitle(page)).toHaveText('bulbasaur #0001');
+  await expect(page.getByText('overgrow', { exact: true })).toBeVisible();
+});
+
 test('previous and next move through the index and wrap at both ends', async ({ page }) => {
   await page.goto('/pokemon/detail/25');
   await expect(detailTitle(page)).toHaveText('pikachu #0025');

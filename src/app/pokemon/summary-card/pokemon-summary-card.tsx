@@ -1,10 +1,11 @@
-import { memo, useContext } from 'react';
+import { memo } from 'react';
 import { Card } from 'react-bootstrap';
-import { PokemonContext } from '../state/pokemon/pokemon-context';
+import type { PokemonIndexEntity } from '../../pokedex/state/pokemon-index/pokemon-index.slice';
 import PokemonSummaryDetail from './detail/pokemon-summary-detail';
 import styles from './pokemon-summary-card.module.scss';
 
 export interface PokemonCardSummaryProps {
+  pokemon: PokemonIndexEntity;
   title?: string;
   className?: string;
   onClick?: (pokemonId: number) => void;
@@ -12,27 +13,16 @@ export interface PokemonCardSummaryProps {
 }
 
 export const PokemonSummaryCard = memo(function PokemonSummaryCard(props: PokemonCardSummaryProps) {
-  const pokemon = useContext(PokemonContext);
-
-  const handleCardClick = () => {
-    if (props.onClick && pokemon) {
-      props.onClick(pokemon.id);
-    }
-  };
-
-  if (!pokemon) {
-    // return <Card onClick={handleCardClick} className={`${styles['container']} ${props.className}`}></Card>;
-    return null;
-  }
+  const { pokemon, title, className = '', onClick, rolloverEffect } = props;
 
   return (
     <>
-      <div className={styles['title']}>{props.title}</div>
+      {title ? <div className={styles['title']}>{title}</div> : null}
       <Card
-        onClick={handleCardClick}
-        className={`${styles['container']} ${props.className} ${props.rolloverEffect && styles['rolloverEffect']}`}
+        onClick={() => onClick?.(pokemon.id)}
+        className={`${styles['container']} ${className} ${rolloverEffect ? styles['rolloverEffect'] : ''}`}
       >
-        <PokemonSummaryDetail />
+        <PokemonSummaryDetail pokemon={pokemon} />
       </Card>
     </>
   );

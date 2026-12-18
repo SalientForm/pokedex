@@ -100,7 +100,7 @@ Each finding has a recommendation. The owner's decision is recorded here and bec
 
 ## Decisions
 
-Decided by the owner on 2026-12-17 (POK-M2.2). "Recommendation" means the recommendation above was taken.
+Decided by the owner on 2026-12-17 (POK-M2.2), D6 on 2026-12-18. "Recommendation" means the recommendation above was taken.
 
 | # | Decision | Where it went |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Decided by the owner on 2026-12-17 (POK-M2.2). "Recommendation" means the recomm
 | D3 | Recommendation | POK-M6.1's goal: the footer before going live |
 | D4 | Recommendation | Done: `PreloadedImage` keeps its images in state, with tests; no lint warnings remain |
 | D5 | Recommendation | Done: an exit cut short by another navigation is abandoned and the page shows again, with a smoke test that failed before the fix. The animation approach is part of POK-M4.1 |
-| D6 | Open: to discuss GraphQL, with its effort | POK-M4.1 (below) |
+| D6 | Options A and C; GraphQL not pursued (2026-12-18) | Done (below) |
 | D7 | Recommendation | POK-M4.1's goal |
 | D8 | Recommendation | POK-M2.3 |
 | D9 | Recommendation | Each component's tests improve when the component is next changed |
@@ -122,10 +122,11 @@ Decided by the owner on 2026-12-17 (POK-M2.2). "Recommendation" means the recomm
 - PokeAPI's GraphQL API is Hasura-based and still labelled **beta**: `https://beta.pokeapi.co/graphql/v1beta`, with a
   `v1beta2` schema in the repository. The docs page `pokeapi.co/docs/graphql` is gone (404), and no rate limit is
   published.
-- On 2026-12-17 both GraphQL endpoints answered **522** (Cloudflare could not reach the origin) on every try over
-  about an hour. REST answered in 0.1 s.
-- **Caching today.** The index of names is kept in Redux for the session. A fetched Pokemon is kept by RTK Query, but
-  only while something shows it, plus 60 seconds (`keepUnusedDataFor`). Nothing survives a reload.
+- On 2026-12-17 both GraphQL endpoints answered **522** (Cloudflare could not reach the origin) on each of two
+  rounds of tries. REST answered in 0.1 s.
+- **Caching before this decision.** The index of names is kept in Redux for the session. A fetched Pokemon is kept by RTK Query, but
+  only while something shows it, plus 60 seconds (`keepUnusedDataFor`). Nothing the
+  app keeps survives a reload, though PokeAPI's headers let the browser's own HTTP cache reuse a response for 24 hours.
 
 | Option | What changes | Effort |
 | --- | --- | --- |
@@ -133,6 +134,16 @@ Decided by the owner on 2026-12-17 (POK-M2.2). "Recommendation" means the recomm
 | B. GraphQL | One query per search for the 25 results (name, sprites, abilities), and later one for a whole evolution family. It needs a REST fallback while the endpoint is beta and unreliable, typed queries, and mocks for both. | 1 to 2 days, then upkeep of two data paths |
 | C. Keep REST, persist the cache | Keep the 25 requests, add skeleton cards, and persist fetched Pokemon across reloads (IndexedDB, or TanStack Query's persister if POK-M4.1 chooses it). | Half a day |
 
-*Recommendation:* A now, since it is cheap and removes the 25 heavy requests, plus C's persistence as part of the
-POK-M4.1 library decision. Revisit B when PokeAPI's GraphQL leaves beta and stays up, or when a feature needs queries
-REST cannot answer, such as search by type or move.
+**Decided by the owner on 2026-12-18: A and C, no GraphQL.** Done in POK-M2.2:
+
+- **A.** Result cards, the *Last viewed* card and the history show the sprite at the address built from the id, with the
+  name and number from the index. A search makes no PokeAPI request. Abilities show on the detail page only. On
+  2026-12-18 that address held a sprite for 1,343 of the index's 1,351 Pokemon; PokeAPI has none for the other eight
+  (the Koraidon and Miraidon modes), whose cards show "?".
+- **C, the cache.** `src/app/pokeapi/pokeapi-fetch.ts` wraps `fetch` for every PokeAPI request, the index included, and
+  keeps responses in the browser's Cache Storage. A kept response is used for a week, then fetched again; if PokeAPI is
+  unreachable or failing, it is used however old it is. The newest 200 responses are kept, and always the index. It sits
+  below RTK Query, so it carries over whichever data library POK-M4.1 chooses.
+- **C, placeholders.** With A, the cards have nothing to wait for but the sprite, which has a placeholder. The detail
+  page shows the name, previous and next at once, with placeholders for the image and abilities. If a Pokemon fails to
+  load, the page names it and says so; before, it kept showing the previous Pokemon under the new address.

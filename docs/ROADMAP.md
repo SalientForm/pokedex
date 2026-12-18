@@ -1,6 +1,6 @@
 # Roadmap
 
-Reviewed: 2026-12-17
+Reviewed: 2026-12-18
 
 What gets built next, and in what order. A **milestone** (`POK-M<n>`) is one outcome; a **phase** (`POK-M<n>.<k>`) is
 an independently shippable step towards it. The order under **Sequence** is a forecast, not a commitment. Each phase
@@ -96,8 +96,7 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
   and RTK Query to TanStack Query (with the view history in React state or a small store); react-bootstrap and
   Bootstrap to another styling approach; the index fetch and fuzzy search (`fuse.js`); and any other swap the audit
   in POK-M2 points to. From the audit (`docs/specs/2026-12-17-code-audit-design.md`), also settle these. D5: page
-  exits by `useDelayNavigate`, the View Transitions API or motion's `AnimatePresence`. D6: REST or GraphQL, sprites
-  from the id, and a cache that survives a reload. D7: the store's shape, one API, the history (capped and persisted
+  exits by `useDelayNavigate`, the View Transitions API or motion's `AnimatePresence`. D7: the store's shape, one API, the history (capped and persisted
   or not).
 - **Depends on:** POK-M2.2, POK-M3.1
 - **Spec:** —
