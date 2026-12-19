@@ -1,6 +1,6 @@
 ---
 state: implemented
-evidence: Merged to main as 88d690e (2026-12-19): pnpm check passes (34 unit tests, 30 smoke tests); owner's UAT passed on 2026-12-19.
+evidence: 'Merged to main as 88d690e (2026-12-19): pnpm check passes (34 unit tests, 30 smoke tests); owner''s UAT passed on 2026-12-19.'
 summary: >
   The POK-M2.1 code review of the whole app (src/, the configs, styles and assets), after the POK-M1 upgrade. Two
   reads, mine and an independent reviewer's, each finding checked against the code. Low-risk fixes went straight in on

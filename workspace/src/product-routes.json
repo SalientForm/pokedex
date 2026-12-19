@@ -1,0 +1,11 @@
+{
+  "routes": [
+    "/pokedex/search",
+    "/pokemon/detail",
+    "/pokemon/detail/:id"
+  ],
+  "sidebar": [
+    "/pokedex/search",
+    "/pokemon/detail"
+  ]
+}

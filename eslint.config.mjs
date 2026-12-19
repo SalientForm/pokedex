@@ -6,7 +6,9 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage', 'playwright-report', 'test-results', '.worktrees', 'workspace'] },
+  {
+    ignores: ['dist', 'coverage', 'playwright-report', 'test-results', '.worktrees', 'workspace', '.agents', '.claude'],
+  },
   {
     files: ['**/*.{ts,tsx,js,mjs}'],
     extends: [js.configs.recommended, ...tseslint.configs.recommended, reactHooks.configs.flat.recommended],

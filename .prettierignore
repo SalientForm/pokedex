@@ -5,5 +5,9 @@
 /test-results
 pnpm-lock.yaml
 /.worktrees
+# The engineering workspace's app is rendered by `pnpm workspace:sync`, and the skills are the kit's copies
+/workspace
+/.agents
+/.claude
 # Markdown is wrapped and laid out by hand (Workspace Wayfinder formats)
 *.md

@@ -3,7 +3,9 @@
 A Pokedex in the browser: fuzzy search over every Pokemon, a detail page with previous and next, a view history, and
 animated transitions. It reads [PokeAPI](https://pokeapi.co/) directly and has no server of its own.
 
-What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md).
+What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md), and every other document is listed in
+[docs/ABOUT.md](docs/ABOUT.md). The engineering workspace shows them all in the browser: `pnpm workspace:install` once, then
+`pnpm workspace:dev` (http://127.0.0.1:4314).
 
 ## Requirements
 
@@ -32,12 +34,13 @@ On Lean, the dev server runs under the Zirlyn workspace hub (`hub start pokedex 
 | `pnpm format` / `format:check` | Prettier 3 (markdown is left out) |
 | `pnpm test` / `test:watch` / `test:coverage` | the unit tests (Vitest 5, jsdom) |
 | `pnpm test:e2e` | Playwright smoke tests against the build (port 14312) and the dev server (14313), with PokeAPI mocked from `e2e/fixtures` |
-| `pnpm check` | all of the above, in order |
+| `pnpm check` | all of the above, then `pnpm workspace:check` (needs `pnpm workspace:install` once) |
+| `pnpm workspace:dev` / `workspace:check` / `workspace:sync` | the engineering workspace: its dev server on 4314, its checks, and its app and skills rendered again |
 
 ## Ports
 
-The project's block is 4310-4319: 4310 is the dev server, and 4314 is held for the Workspace Wayfinder instance
-(POK-M3.1). The smoke tests' servers take one-off ports outside the block, 14312 and 14313.
+The project's block is 4310-4319: 4310 is the dev server, and 4314 the engineering workspace. The
+smoke tests' servers take one-off ports outside the block, 14312 and 14313.
 
 ## Stack
 
@@ -45,3 +48,8 @@ React 19, Redux Toolkit 2 with RTK Query, React Router 8, motion, react-bootstra
 fuse.js for fuzzy search. Built with Vite 8. The full index of Pokemon is loaded up front, because PokeAPI has no
 fuzzy search. PokeAPI responses are kept in the browser's Cache Storage for a week, and longer while PokeAPI cannot be
 reached (`src/app/pokeapi/pokeapi-fetch.ts`); to start fresh, clear the site's data. Styles are CSS modules.
+
+## Licence
+
+MIT ([LICENSE](LICENSE)), for the app. The Workspace Wayfinder tarball in `workspace/vendor/`, the app it renders in
+`workspace/` and its skills in `.agents/skills/` are proprietary to SalientForm, and the MIT licence does not cover them.

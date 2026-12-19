@@ -6,8 +6,8 @@ What gets built next, and in what order. A **milestone** (`POK-M<n>`) is one out
 an independently shippable step towards it. The order under **Sequence** is a forecast, not a commitment. Each phase
 ends with UAT by the owner before the next one starts. Shipped phases collapse to a row under **Completed**. Work that
 aligns with no milestone gets a `POK-X<n>` id under **Outside the roadmap**. The format is Workspace Wayfinder's (its
-`docs/formats.md`), written ahead of the install in POK-M3.1 so the install adopts it rather than rewriting it. The
-prefix `POK` follows the kit's rule for a one-word name (its first three letters).
+`docs/formats.md`), checked by `pnpm workspace:check`. The prefix `POK` follows the kit's rule for a one-word name (its
+first three letters).
 
 ## Sequence
 
@@ -53,13 +53,13 @@ set, its spec ledger and reviews, and its skills.
 
 ### POK-M3.1 Workspace Wayfinder installed and onboarded
 
-- **Status:** not started
+- **Status:** specified
 - **Kind:** infrastructure
 - **Goal:** Install the current Workspace Wayfinder release (0.6.0 on 2026-12-17) with `wayfinder init`, run the
   `wayfinder-onboard` skill and each area's skill, and give the workspace one port in the block. Report every conflict
   between what the kit expects and a repository shaped like Pokedex (it may have none).
 - **Depends on:** POK-M2.2
-- **Spec:** —
+- **Spec:** docs/specs/2026-12-19-workspace-wayfinder-install-design.md
 - **Plan:** —
 
 ## POK-M4. Library direction

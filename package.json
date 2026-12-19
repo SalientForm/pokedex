@@ -19,7 +19,12 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm test:e2e"
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm test:e2e && pnpm workspace:check",
+    "workspace:install": "node workspace/run.mjs install",
+    "workspace:sync": "node workspace/run.mjs sync",
+    "workspace:dev": "node workspace/run.mjs dev",
+    "workspace:build": "node workspace/run.mjs build",
+    "workspace:check": "node workspace/run.mjs check"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
@@ -59,5 +64,9 @@
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
+  },
+  "wayfinder": {
+    "config": "workspace/src/workspace.config.mts",
+    "hooks": "workspace/src/workspace.hooks.mjs"
   }
 }

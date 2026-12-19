@@ -47,3 +47,6 @@ Thumbs.db
 /playwright-report
 /test-results
 *.tsbuildinfo
+
+# this machine's settings (WAYFINDER_GH_USER)
+.env

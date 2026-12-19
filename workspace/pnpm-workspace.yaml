@@ -1,0 +1,9 @@
+# The workspace folder is a pnpm workspace root of its own, so its install never joins the repository's (Workspace
+# Wayfinder renders this file with wayfinder sync).
+# The kit is a release tarball under vendor/, in no registry: pnpm's release-age check of a fresh install would ask the
+# registry about it and fail on the 404.
+minimumReleaseAgeExclude:
+  - '@salientform/workspace-wayfinder'
+allowBuilds:
+  # Vite's bundler: its install script checks the platform binary.
+  esbuild: true

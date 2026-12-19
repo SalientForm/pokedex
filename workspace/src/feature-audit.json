@@ -1,0 +1,44 @@
+{
+  "reviewedAt": "2026-12-19",
+  "groups": [
+    {
+      "id": "dead-code",
+      "title": "Dead code",
+      "blurb": "Code nothing in the product uses, found by the dead-code sweep or by reading."
+    }
+  ],
+  "findings": [
+    {
+      "slug": "dead-view-history-exports",
+      "title": "The view history's unused actions and selector",
+      "kind": "dead-code",
+      "group": "dead-code",
+      "status": "planned",
+      "summary": "`pokemonViewHistoryActions` (add, remove) and `selectPokemonViewHistoryEntities` are referenced nowhere, tests included: the history is only ever replaced whole by its thunk.",
+      "files": ["src/app/pokedex/state/pokemon-view-history/pokemon-view-history.slice.ts"],
+      "action": "Delete them with their reducers when POK-M4.1 settles the history's shape, or before if it stays in Redux.",
+      "ref": "docs/specs/2026-12-17-code-audit-design.md §D7"
+    },
+    {
+      "slug": "dead-evolution-chain-query",
+      "title": "The evolution chain query",
+      "kind": "dead-code",
+      "group": "dead-code",
+      "status": "planned",
+      "summary": "Nothing calls `useFetchEvolutionChainBySpeciesQuery`; the sweep misses it because the store registers its API. It was kept on purpose for the evolution view.",
+      "files": ["src/app/pokemon/state/evolution-chain/evolution-chain.service.ts"],
+      "action": "Use it in POK-M5.2, or replace it with what POK-M4.1 chooses.",
+      "ref": "docs/ROADMAP.md §POK-M5"
+    },
+    {
+      "slug": "dead-header-menu-settings",
+      "title": "The header's menu settings",
+      "kind": "dead-code",
+      "group": "dead-code",
+      "status": "open",
+      "summary": "`menuItems` and `recentLinks` in the layout's props, and `icon` and `shortcut` on an item, are read by no component: the header renders `appTitle` and `links` only.",
+      "files": ["src/app/layout/default-layout.model.ts", "src/app/config/default-layout.config.ts"],
+      "action": "Delete the unused settings in POK-M2.3, when the header's buttons become links."
+    }
+  ]
+}
