@@ -1,6 +1,6 @@
 # Roadmap
 
-Reviewed: 2026-12-18
+Reviewed: 2026-12-19
 
 What gets built next, and in what order. A **milestone** (`POK-M<n>`) is one outcome; a **phase** (`POK-M<n>.<k>`) is
 an independently shippable step towards it. The order under **Sequence** is a forecast, not a commitment. Each phase
@@ -11,40 +11,18 @@ prefix `POK` follows the kit's rule for a one-word name (its first three letters
 
 ## Sequence
 
-1. POK-M2.1
-2. POK-M2.2
-3. POK-M3.1
-4. POK-M4.1
-5. POK-M5.1
-6. POK-M5.2
-7. POK-M2.3
-8. POK-M2.4
-9. POK-M6.1
+1. POK-M3.1
+2. POK-M4.1
+3. POK-M5.1
+4. POK-M5.2
+5. POK-M2.3
+6. POK-M2.4
+7. POK-M6.1
 
 ## POK-M2. Audited
 
 The whole app has been reviewed. Low-risk fixes are in, and every other finding has been decided with the owner:
 fixed, scheduled on this roadmap, or recorded in the TODO list.
-
-### POK-M2.1 Code review and low-risk fixes
-
-- **Status:** specified
-- **Kind:** infrastructure
-- **Goal:** A code review of the entire app (correctness, React and Redux usage, accessibility, tests, dead code). The
-  low-risk, easy fixes go straight in. Everything else is written up as findings.
-- **Not in scope:** Library swaps (POK-M4.1). The evolution view (POK-M5).
-- **Depends on:** POK-M1.1
-- **Spec:** docs/specs/2026-12-17-code-audit-design.md
-- **Plan:** —
-
-### POK-M2.2 Findings decided with the owner
-
-- **Status:** specified
-- **Kind:** infrastructure
-- **Goal:** Each remaining finding is reviewed with the owner and becomes a fix, a roadmap phase or a TODO entry.
-- **Depends on:** POK-M2.1
-- **Spec:** docs/specs/2026-12-17-code-audit-design.md
-- **Plan:** —
 
 ### POK-M2.3 Accessible by keyboard and screen reader
 
@@ -96,8 +74,8 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
   and RTK Query to TanStack Query (with the view history in React state or a small store); react-bootstrap and
   Bootstrap to another styling approach; the index fetch and fuzzy search (`fuse.js`); and any other swap the audit
   in POK-M2 points to. From the audit (`docs/specs/2026-12-17-code-audit-design.md`), also settle these. D5: page
-  exits by `useDelayNavigate`, the View Transitions API or motion's `AnimatePresence`. D7: the store's shape, one API, the history (capped and persisted
-  or not).
+  exits by `useDelayNavigate`, the View Transitions API or motion's `AnimatePresence`. D7: the store's
+  shape, one API, the history (capped and persisted or not).
 - **Depends on:** POK-M2.2, POK-M3.1
 - **Spec:** —
 - **Plan:** —
@@ -151,6 +129,8 @@ Pokedex is deployed for anyone to use, the same way Elegant Passwords is.
 | --- | --- | --- | --- |
 | POK-M1.1 | Current libraries and toolchain: pnpm, Node 24, React 19, Redux Toolkit 2, React Router 8, Vite 8, TypeScript 7; Nx and Cypress replaced by plain scripts and Playwright | 2026-12-17 | docs/specs/2026-12-17-current-libraries-design.md |
 | POK-M1.2 | Registered with the workspace hub on block 4310-4319, served on 4310 through Tailscale Serve | 2026-12-17 | docs/plans/2026-12-17-current-libraries-plan.md |
+| POK-M2.1 | The whole app reviewed, and its low-risk defects fixed | 2026-12-19 | docs/specs/2026-12-17-code-audit-design.md |
+| POK-M2.2 | Every audit finding decided with the owner: Nunito and a drawn Poké Ball, the image preloader and exits fixed, search without a request per card, PokeAPI responses kept across reloads | 2026-12-19 | docs/specs/2026-12-17-code-audit-design.md |
 
 ## Outside the roadmap
 

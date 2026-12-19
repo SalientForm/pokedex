@@ -1,12 +1,17 @@
 ---
-state: under-review
+state: implemented
+evidence: Merged to main as 88d690e (2026-12-19): pnpm check passes (34 unit tests, 30 smoke tests); owner's UAT passed on 2026-12-19.
 summary: >
   The POK-M2.1 code review of the whole app (src/, the configs, styles and assets), after the POK-M1 upgrade. Two
   reads, mine and an independent reviewer's, each finding checked against the code. Low-risk fixes went straight in on
-  chore/pok-m2-audit; the findings that need a decision are listed with a recommendation for POK-M2.2, where the owner
-  decides each one.
+  chore/pok-m2-audit; the owner decided each of the others in POK-M2.2, where they became a fix, a roadmap phase or a
+  TODO entry.
 followUps:
-  - Each decision below becomes a fix, a roadmap phase or a TODO entry (POK-M2.2)
+  - Library and architecture questions (D5's animations, D7) — POK-M4.1
+  - Accessibility (D8) — POK-M2.3
+  - Small screens (D10) — POK-M2.4
+  - The fan-site footer (D3) — POK-M6.1
+  - More data sources (D11) and the bundle size (D12) — POK-6, POK-7
 ---
 
 # Code audit
