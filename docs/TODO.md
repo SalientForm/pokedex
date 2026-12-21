@@ -1,7 +1,7 @@
 # TODO
 
-Reviewed: 2026-12-17
-Next ID: 8
+Reviewed: 2026-12-21
+Next ID: 9
 
 Ideas, tasks and small items that are not yet planned. Each entry keeps its id (`POK-<n>`) for life; ids are never
 reused. Planning or finishing an entry deletes it from this file. Order is priority, highest first. The first entries
@@ -67,3 +67,13 @@ into alternate forms.
 The build is 562 kB (185 kB gzip), over Vite's 500 kB warning, with nothing split (audit D12). Revisit after
 POK-M4.1, which may change the largest dependencies.
 
+## POK-8 Use the kit's reader for React Router
+
+- **Area:** repo
+- **Source:** docs/specs/2026-12-19-workspace-wayfinder-install-design.md
+- **Added:** 2026-12-21
+
+`workspace/src/workspace.hooks.mjs` holds a reader of its own for the app's routes, because Workspace Wayfinder 0.6.0
+reads only TanStack Router's. The kit's own, `reactRouterRoutes`, is proposed in its pull request 13. When a release has
+it: take the release, call it from the `productRoutes` hook, and delete `pagePaths` and its tests here. The reader of the
+header's links stays, since their shape is this app's own.

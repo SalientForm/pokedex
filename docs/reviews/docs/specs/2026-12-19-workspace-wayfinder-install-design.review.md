@@ -1,7 +1,7 @@
 ---
 path: docs/specs/2026-12-19-workspace-wayfinder-install-design.md
 kind: spec
-lastModified: 2026-12-19
+lastModified: 2026-12-21
 verdict: current
 tracked: [POK-M3.1]
 ---

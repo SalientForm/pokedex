@@ -5,8 +5,8 @@ summary: >
   found between what the kit expects and a repository shaped like this one, with how each was settled here and what, if
   anything, the kit could change.
 followUps:
-  - Whether a public repository should commit the proprietary kit (C1), for the owner
-  - The kit's own fixes (C2, C4, C5, C6, C7), for its TODO list if the owner wants them there
+  - The kit's reader for React Router (C4) replaces the one here at the next kit release (POK-8)
+  - The kit's licence becomes MIT (C1), which the kit tracks as WW-31; the notices here change with the release that has it
 ---
 
 # Workspace Wayfinder installed
@@ -38,17 +38,20 @@ New in the repository: six documents (`ABOUT`, `SKILLS`, `ARCHITECTURE`, `FEATUR
   and its rendered app, so pushing publishes them to anyone. Its licence forbids others to use them, but not to read
   them. Elegant Passwords, also public, already does this. *Settled here:* the README and `ABOUT.md` say the MIT licence
   does not cover them. *Instead:* keep the instance in the kit's own checkout (a hosted workspace), which leaves nothing
-  of the kit here; or make the repository private, though GitHub Pages (POK-M6.1) then needs a paid plan.
+  of the kit here; or make the repository private, though GitHub Pages (POK-M6.1) then needs a paid plan. *Decided
+  2026-12-21:* the owner is content for the kit's files to be public here, and the kit is to become MIT (its WW-31).
 
 ### In the kit
 
 - **C2. Version 0.6.0 has no GitHub release.** The README installs from one, and the newest is 0.5.0, whose tag is also the
   newest on GitHub. *Settled here:* the tarball in the kit's `pack/` folder, byte for byte the one Elegant Passwords and
-  Deep-SKAI commit.
+  Deep-SKAI commit. *Since 2026-12-21* the release exists, and its tarball is the same file (sha256 `b4ecaeaf…`).
 - **C3. An area that does not apply is still shown.** Pokedex will never have an API, yet the API area is in the header
   as a placeholder. Already in the kit's TODO list, as WW-24.
 - **C4. Only TanStack Router's routes can be read.** *Settled here:* a 35-line reader of React Router's route objects in
   `workspace/src/workspace.hooks.mjs`, with tests. React Router is common enough for the kit to have one.
+  *Since 2026-12-21* one is proposed to the kit ([pull request 13](https://github.com/SalientForm/workspace-wayfinder/pull/13)),
+  and the reader here goes when a release has it (POK-8). Other ways to track features are the kit's WW-32.
 - **C5. The kit's skills fail the repository's Prettier check.** The onboarding proposes ignoring the workspace folder, not
   the skills directory, where 10 files are not in this repository's style. *Settled here:* `.prettierignore` and ESLint's
   `ignores` name both.
@@ -58,6 +61,8 @@ New in the repository: six documents (`ABOUT`, `SKILLS`, `ARCHITECTURE`, `FEATUR
   drafted findings were PokeAPI's response types, which are kept whole on purpose. A `dead-code` finding added by
   reading, as the skill asks, is listed as `gone:` on every later run, because the sweep never reported it. *Settled here:* the types
   are ignored; the two findings made by hand stay.
+
+C5, C6 and C7 are in the kit's TODO list since 2026-12-21, as WW-33, WW-34 and WW-35.
 
 ### In this repository
 
