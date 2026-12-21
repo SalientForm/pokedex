@@ -11,7 +11,7 @@
     "check": "wayfinder sync --check && node ../.agents/skills/assess-audit/scripts/check-audit-registries.mjs && node ../.agents/skills/assess-feature-audit/scripts/check-features-registry.mjs && node ../.agents/skills/assess-features/scripts/check-feature-catalogue.mjs && node ../.agents/skills/assess-api/scripts/check-api-registry.mjs && node ../.agents/skills/assess-platform-docs/scripts/check-platform-docs.mjs && node ../.agents/skills/assess-workspace/scripts/check-about.mjs && node ../.agents/skills/document-repo/scripts/check-documents.mjs && wayfinder test-hooks && tsc -p tsconfig.json && vitest run"
   },
   "dependencies": {
-    "@salientform/workspace-wayfinder": "file:vendor/salientform-workspace-wayfinder-0.6.0.tgz",
+    "@salientform/workspace-wayfinder": "file:vendor/salientform-workspace-wayfinder-0.7.0.tgz",
     "@tanstack/react-router": "1.170.36",
     "@testing-library/dom": "10.4.0",
     "@testing-library/jest-dom": "6.9.1",

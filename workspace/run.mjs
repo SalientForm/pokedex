@@ -4,9 +4,13 @@
  * scripts call it, `node <folder>/run.mjs <command> [args...]`, so the workspace folder installs and runs on its own,
  * whichever package manager the repository uses.
  *
- *   install            pnpm install in this folder
+ *   install            pnpm install in this folder, then this clone's worktree hook (wayfinder worktree-hook)
  *   sync               wayfinder sync, from this folder's install
  *   dev, build, ...    this folder's package.json script of that name
+ *
+ * A worktree leaves this folder out but for this file (the worktree hook): there `check` passes, saying it was skipped,
+ * since the workspace is checked on the default branch after a merge, and every other command says why it cannot run
+ * and how to bring the folder back.
  *
  * Node's own modules only: it runs before anything is installed. It stops, saying what to do, when pnpm is missing
  * (the folder pins the pnpm in its package.json) and, for every command but `install`, when the folder is not
@@ -26,6 +30,28 @@ const pnpm = (args, options = {}) => spawnSync('pnpm', args, { cwd: folder, shel
 const [command, ...args] = process.argv.slice(2);
 if (!command) {
   console.error('usage: node run.mjs install|sync|<script> [args...]');
+  process.exit(1);
+}
+
+// 0. A worktree without the workspace: git's sparse checkout keeps this file alone.
+if (!existsSync(path.join(folder, 'package.json'))) {
+  const git = (...args) => spawnSync('git', args, { cwd: folder, encoding: 'utf8' }).stdout?.trim();
+  const patterns = git('rev-parse', '--path-format=absolute', '--git-path', 'info/sparse-checkout');
+  if (git('config', '--type=bool', 'core.sparseCheckout') !== 'true' || !patterns || !existsSync(patterns)) {
+    console.error(`${path.join(folder, 'package.json')} is missing: restore the folder from git (git checkout -- <folder>), then run this again`);
+    process.exit(1);
+  }
+  if (command === 'check') {
+    console.log('workspace:check skipped: this worktree leaves the workspace out. It runs in the main checkout, after the merge.');
+    process.exit(0);
+  }
+  // In a submodule `git sparse-checkout disable` would break the other worktrees (the hook's own comment says how).
+  const back =
+    git('config', '--type=bool', 'extensions.worktreeConfig') === 'true'
+      ? 'git sparse-checkout disable'
+      : `echo '/*' > "$(git rev-parse --git-path info/sparse-checkout)" && git sparse-checkout reapply`;
+  console.error(`workspace:${command} cannot run here: this worktree leaves the workspace out. Run it in the main checkout, or bring the workspace back:`);
+  console.error(`  ${back}`);
   process.exit(1);
 }
 
@@ -61,4 +87,6 @@ if (result.error) {
   console.error(`run.mjs: ${result.error.message}`);
   process.exit(1);
 }
+// 5. A hook is not committed, so each clone gets the worktree hook with its install. It never fails the install.
+if (command === 'install' && result.status === 0) pnpm(['exec', 'wayfinder', 'worktree-hook'], { stdio: 'inherit' });
 process.exit(result.status ?? 1);

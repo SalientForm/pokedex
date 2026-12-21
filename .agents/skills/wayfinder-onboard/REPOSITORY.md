@@ -1,6 +1,8 @@
 # Wayfinder Onboard: Pokedex
 
 The choices of the onboarding run on 2026-12-19 (Workspace Wayfinder 0.6.0, POK-M3.1), for the next run to start from.
+Upgraded to 0.7.0 on 2026-12-21: new worktrees leave the workspace out, by a git hook that `pnpm workspace:install`
+puts in place in each clone.
 What the kit and this repository disagreed on is in `docs/specs/2026-12-19-workspace-wayfinder-install-design.md`.
 
 | Setting | Proposed | From |

@@ -39,6 +39,9 @@ export function kitRoot(from = path.dirname(fileURLToPath(import.meta.url))) {
         try {
           return path.dirname(createRequire(path.join(ws, 'package.json')).resolve(`${KIT_NAME}/package.json`));
         } catch {
+          // A worktree leaves the folder out but for its launcher (the worktree hook, WW-M2.1): no install helps there.
+          if (existsSync(path.join(ws, 'run.mjs')) && !existsSync(path.join(ws, 'package.json')))
+            throw new Error('this worktree leaves the workspace out: run this in the main checkout, or bring the workspace back (node <workspace folder>/run.mjs dev says how)');
           throw new Error('the workspace is not installed: run pnpm workspace:install');
         }
       }
