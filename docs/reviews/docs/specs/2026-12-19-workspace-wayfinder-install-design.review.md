@@ -8,8 +8,8 @@ tracked: [POK-M3.1]
 
 ## Future content
 
-The owner decides C1, and whether the kit's own points go to its TODO list.
+The kit's next release changes C1 (its licence) and C4 (its reader for React Router replaces the one here).
 
 ## Recommendation
 
-Decide C1 before the branch is pushed.
+Mark it implemented once the owner's UAT of POK-M3.1 passes.
