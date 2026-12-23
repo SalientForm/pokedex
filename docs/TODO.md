@@ -73,7 +73,7 @@ POK-M4.1, which may change the largest dependencies.
 - **Source:** docs/specs/2026-12-19-workspace-wayfinder-install-design.md
 - **Added:** 2026-12-21
 
-`workspace/src/workspace.hooks.mjs` holds a reader of its own for the app's routes, because Workspace Wayfinder 0.6.0
-reads only TanStack Router's. The kit's own, `reactRouterRoutes`, is proposed in its pull request 13. When a release has
+`workspace/src/workspace.hooks.mjs` holds a reader of its own for the app's routes, because Workspace Wayfinder (0.6.0,
+and 0.7.0 too) reads only TanStack Router's. The kit's own, `reactRouterRoutes`, is proposed in its pull request 13. When a release has
 it: take the release, call it from the `productRoutes` hook, and delete `pagePaths` and its tests here. The reader of the
 header's links stays, since their shape is this app's own.

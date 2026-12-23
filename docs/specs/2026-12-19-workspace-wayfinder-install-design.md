@@ -18,6 +18,9 @@ followUps:
 The kit's `wayfinder init`, then its onboarding skill and each area's skill on its first run. The workspace is an install
 of its own in `workspace/`; the app's dependencies and lockfile gained nothing from it.
 
+On 2026-12-21 the install was upgraded to 0.7.0 with `wayfinder sync`: a git hook now leaves the workspace out of new
+worktrees, and its launcher says why a command cannot run there. Nothing below changed with it.
+
 | Area | Holds |
 | --- | --- |
 | Readme | the root README |
