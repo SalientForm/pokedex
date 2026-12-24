@@ -1,5 +1,5 @@
 ---
-reviewedAt: 2026-12-19
+reviewedAt: 2026-12-24
 kinds:
   - id: documentation
     label: Documentation
@@ -22,6 +22,10 @@ documents:
     title: Roadmap
     path: docs/ROADMAP.md
     description: Milestones and phases in likely order, the source for the Roadmap page.
+  - id: skills
+    title: Skills
+    path: docs/SKILLS.md
+    description: The agent skills this repository installs, what each does, and its rules here.
 ---
 
 # Reviews
