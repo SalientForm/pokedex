@@ -51,7 +51,7 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
 
 ### POK-M4.1 Library migrations decided
 
-- **Status:** not started
+- **Status:** specified
 - **Kind:** migration
 - **Goal:** Decide with the owner which swaps to make, and add a phase for each one chosen. Candidates: Redux Toolkit
   and RTK Query to TanStack Query (with the view history in React state or a small store); react-bootstrap and
@@ -60,7 +60,7 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
   exits by `useDelayNavigate`, the View Transitions API or motion's `AnimatePresence`. D7: the store's
   shape, one API, the history (capped and persisted or not).
 - **Depends on:** POK-M2.2, POK-M3.1
-- **Spec:** —
+- **Spec:** docs/specs/2026-12-26-library-direction-design.md
 - **Plan:** —
 
 ## POK-M5. Evolution view
