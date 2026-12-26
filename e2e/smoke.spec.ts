@@ -239,3 +239,27 @@ test('a saved search shows its own results from the start', { tag: '@feature:sea
   await page.waitForTimeout(500);
   expect((await watchedCards(page)).names).toEqual(['pikachu']);
 });
+
+test(
+  'the background stays put while the index loads and when it fails',
+  { tag: '@feature:search' },
+  async ({ page }) => {
+    // The page's grey covers the poke-ball drawn on <html> only where <body> is. A margin on the first thing shown
+    // collapses through <body> and moves it down, showing a strip of the poke-ball above it.
+    const bodyTop = () => page.evaluate(() => document.body.getBoundingClientRect().top);
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let fail = false;
+    await page.route('https://pokeapi.co/api/v2/pokemon/?*', async (route) => {
+      await held;
+      return fail ? route.fulfill({ status: 503, body: '' }) : route.fallback();
+    });
+    await page.goto('/pokedex/search');
+    await expect(page.getByRole('status')).toHaveText(/Loading/);
+    expect(await bodyTop()).toBe(0);
+    fail = true;
+    release();
+    await expect(page.getByRole('alert')).toContainText('could not be loaded');
+    expect(await bodyTop()).toBe(0);
+  }
+);

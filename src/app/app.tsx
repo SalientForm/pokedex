@@ -14,9 +14,11 @@ export function App() {
     dispatch(fetchAllPokemonIndex());
   }, [dispatch]);
 
+  // Padding, not margin, around these first screens: a top margin would collapse through <body> and move it down,
+  // showing a strip of the poke-ball on <html> above the page's grey.
   if (loadingStatus === 'error') {
     return (
-      <div className='m-3' role='alert'>
+      <div className='p-3' role='alert'>
         <p>The Pokédex could not be loaded from PokeAPI{error ? ` (${error})` : ''}.</p>
         <Button variant='dark' onClick={() => dispatch(fetchAllPokemonIndex())}>
           Try again
@@ -26,7 +28,7 @@ export function App() {
   }
   if (loadingStatus !== 'loaded') {
     return (
-      <div className='m-3' role='status'>
+      <div className='p-3' role='status'>
         Loading the Pokédex…
       </div>
     );
