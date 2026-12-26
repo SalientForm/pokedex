@@ -1,10 +1,12 @@
 ---
-state: under-review
+state: implemented
+evidence: 'Merged to main as 2602aa6 (2026-12-24), upgraded to 0.7.0: pnpm check passes (34 unit tests, 30 smoke tests, every workspace check); the owner accepted it on 2026-12-26.'
 summary: >
   Workspace Wayfinder 0.6.0 installed in Pokedex with all six areas, on port 4314: what was chosen, and every conflict
   found between what the kit expects and a repository shaped like this one, with how each was settled here and what, if
   anything, the kit could change.
 followUps:
+  - The two Platform Docs pages keep their draft placeholder until the owner has read them
   - The kit's reader for React Router (C4) replaces the one here at the next kit release (POK-8)
   - The kit's licence becomes MIT (C1), which the kit tracks as WW-31; the notices here change with the release that has it
 ---

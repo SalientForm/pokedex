@@ -1,7 +1,7 @@
 ---
 path: docs/specs/2026-12-19-workspace-wayfinder-install-design.md
 kind: spec
-lastModified: 2026-12-21
+lastModified: 2026-12-26
 verdict: current
 tracked: [POK-M3.1]
 ---
@@ -12,4 +12,4 @@ The kit's next release changes C1 (its licence) and C4 (its reader for React Rou
 
 ## Recommendation
 
-Mark it implemented once the owner's UAT of POK-M3.1 passes.
+Implemented. Read the two Platform Docs pages, then delete their placeholders.

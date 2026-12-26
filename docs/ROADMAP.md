@@ -1,6 +1,6 @@
 # Roadmap
 
-Reviewed: 2026-12-19
+Reviewed: 2026-12-26
 
 What gets built next, and in what order. A **milestone** (`POK-M<n>`) is one outcome; a **phase** (`POK-M<n>.<k>`) is
 an independently shippable step towards it. The order under **Sequence** is a forecast, not a commitment. Each phase
@@ -11,13 +11,12 @@ first three letters).
 
 ## Sequence
 
-1. POK-M3.1
-2. POK-M4.1
-3. POK-M5.1
-4. POK-M5.2
-5. POK-M2.3
-6. POK-M2.4
-7. POK-M6.1
+1. POK-M4.1
+2. POK-M5.1
+3. POK-M5.2
+4. POK-M2.3
+5. POK-M2.4
+6. POK-M6.1
 
 ## POK-M2. Audited
 
@@ -44,22 +43,6 @@ fixed, scheduled on this roadmap, or recorded in the TODO list.
   stacks, with no sideways scrolling (audit D10).
 - **Depends on:** POK-M4.1 (its styling decision), POK-M5.2 (so the evolution view is included)
 - **Spec:** —
-- **Plan:** —
-
-## POK-M3. Workspace Wayfinder
-
-The repository runs its own Workspace Wayfinder instance and follows the structure the kit enforces: its document
-set, its spec ledger and reviews, and its skills.
-
-### POK-M3.1 Workspace Wayfinder installed and onboarded
-
-- **Status:** specified
-- **Kind:** infrastructure
-- **Goal:** Install the current Workspace Wayfinder release (0.6.0 on 2026-12-17) with `wayfinder init`, run the
-  `wayfinder-onboard` skill and each area's skill, and give the workspace one port in the block. Report every conflict
-  between what the kit expects and a repository shaped like Pokedex (it may have none).
-- **Depends on:** POK-M2.2
-- **Spec:** docs/specs/2026-12-19-workspace-wayfinder-install-design.md
 - **Plan:** —
 
 ## POK-M4. Library direction
@@ -131,6 +114,7 @@ Pokedex is deployed for anyone to use, the same way Elegant Passwords is.
 | POK-M1.2 | Registered with the workspace hub on block 4310-4319, served on 4310 through Tailscale Serve | 2026-12-17 | docs/plans/2026-12-17-current-libraries-plan.md |
 | POK-M2.1 | The whole app reviewed, and its low-risk defects fixed | 2026-12-19 | docs/specs/2026-12-17-code-audit-design.md |
 | POK-M2.2 | Every audit finding decided with the owner: Nunito and a drawn Poké Ball, the image preloader and exits fixed, search without a request per card, PokeAPI responses kept across reloads | 2026-12-19 | docs/specs/2026-12-17-code-audit-design.md |
+| POK-M3.1 | Workspace Wayfinder installed with all six areas on port 4314 (0.6.0, then 0.7.0), and its conflicts with a repository shaped like Pokedex reported to the kit | 2026-12-26 | docs/specs/2026-12-19-workspace-wayfinder-install-design.md |
 
 ## Outside the roadmap
 
