@@ -5,7 +5,7 @@ summary: >
   the styling and icons, page exits, search, routing and motion. Each decision has the evidence for it and a
   recommendation; the ones the owner chooses become phases POK-M4.2 to POK-M4.4.
 followUps:
-  - The owner decides L1 to L8
+  - The owner decides L1, L2 and L4 to L8 (L3 is decided)
 ---
 
 # Library direction
@@ -68,24 +68,42 @@ Today it lives in Redux, grows without limit and is lost on reload.
 
 ### L3. Styling: Bootstrap and react-bootstrap
 
-The app's look is its own SCSS modules. Bootstrap supplies its reset, four components that render plain elements with
-its classes (a card `div`, a `button`, a `form` with an `input`, a badge `span`), and about 15 utility classes used
-once or twice each (spacing such as `p-3` and `mb-2`, flex helpers such as `d-flex` and `flex-grow-1`, `w-100`,
-`visually-hidden`). Its 31 kB gzip stylesheet is mostly rules the app never uses.
+**Decided (owner, 2026-12-26): Tailwind replaces Bootstrap, and SCSS goes.** Every style is written in Tailwind, and
+`sass` and every `.scss` file are removed.
 
-- **The app's own CSS modules and a short reset (recommended).** The four components become plain elements styled by
-  the modules the app already has, and the utilities a few lines of its own. The accessibility phase (POK-M2.3) and
-  small screens (POK-M2.4) then work on CSS the app owns.
+The app's look is its own 16 SCSS files (749 lines, mostly CSS modules). Bootstrap supplies its reset, four components
+that render plain elements with its classes (a card `div`, a `button`, a `form` with an `input`, a badge `span`), and
+about 15 utility classes used once or twice each (spacing such as `p-3` and `mb-2`, flex helpers such as `d-flex` and
+`flex-grow-1`, `w-100`, `visually-hidden`). Its 31 kB gzip stylesheet is mostly rules the app never uses.
+
+What the phase does:
+
+- Tailwind 4 through its Vite plugin (`@tailwindcss/vite`), with one CSS entry file in place of `styles.scss`.
+  Bootstrap, react-bootstrap and `sass` are uninstalled.
+- The four react-bootstrap components become plain elements with Tailwind classes; each SCSS module's rules become
+  classes on its component, and its module is deleted.
+- The app's colours, the Nunito font and its keyframes (`base-animations.scss` and the ones in the modules) become
+  theme values in the entry file's `@theme`, so they are named once (`--color-*`, `--font-*`, `--animate-*`).
+- What can't be a class stays plain CSS in the entry file: the page background on `html` and `body`, and the
+  `::view-transition-*` rules if L5 takes the View Transitions API.
+- The accessibility phase (POK-M2.3) and small screens (POK-M2.4) then work in Tailwind, with its responsive and
+  `motion-reduce:` variants.
+
+Options considered:
+
+- **The app's own CSS modules and a short reset** (recommended in the first draft): the smallest change, keeping SCSS.
 - **Keep Bootstrap.** Nothing changes; the stylesheet stays.
-- **Tailwind.** Rewrites the 749 lines of SCSS as classes: a larger change with no gain this app needs.
+- **Tailwind** (chosen): rewrites the 749 lines as classes, and the app's styles live in one system with no
+  preprocessor.
 
-**Effort:** moderate. Seven components and their styles, then a visual check of every page.
+**Effort:** moderate to large. Sixteen style files and the components that use them, then a visual check of every page
+against the current build.
 
 ### L4. Icons
 
 Two chevrons on the detail page load bootstrap-icons: a 134 kB font and a 14 kB gzip stylesheet. **Recommended:** two
 inline SVGs, with names for screen readers (which POK-M2.3 needs anyway), and bootstrap-icons removed. This holds
-whatever L3 decides. **Effort:** small; done with L3.
+with Tailwind too, which has no icons of its own. **Effort:** small; done with L3.
 
 ### L5. Page exits (the audit's D5)
 
@@ -93,12 +111,25 @@ A page fades and slides out before the next one shows. `useDelayNavigate` does i
 React Router's `useBlocker`, waiting 225 ms, then letting it through: 50 lines with a history of timing bugs (one fixed
 in POK-M2.2).
 
+Today the exit is one piece: the page container fades and drops. The entry reads as a series because the new page's
+parts (the header, the sprite, the detail, the history) each run their own mount animation, at different lengths.
+
 - **The View Transitions API, through React Router's `viewTransition` option (recommended).** The browser snapshots
   the old page, renders the new one and animates between them with CSS. No blocking, no timer. It is in every current
   browser: Chrome and Edge 111, Safari 18, Firefox 144. In an older one the page changes without animation.
   `useDelayNavigate` and its exit classes go.
-- **motion's `AnimatePresence`.** Needs the outgoing page kept alive while it animates (a frozen outlet), more code
-  than the hook it replaces.
+  - Out, then in after a delay, is two rules on one named container: the old one fades and drops, and the new one
+    starts after the old one ends.
+  - The new page is live during the transition, so its parts' mount animations still play in sequence.
+  - The old page is a frozen picture, so its parts can't run exit animations of their own. Each part that should leave
+    on its own needs its own `view-transition-name` and a rule with its delay: fine for a few named parts, awkward for
+    a list of cards.
+  - The root is captured by default, background included. The root's capture is turned off and only the content
+    container is named, so the background stays put.
+  - It is best at morphing one element into another, such as a result card's sprite into the detail page's sprite.
+- **motion's `AnimatePresence`.** The outgoing page stays live while it leaves, so a staggered exit of its parts is
+  written in the components and works in every browser. It needs the outgoing page kept rendered (a frozen outlet),
+  a little more code than the CSS route.
 - **Keep `useDelayNavigate`.**
 
 **Effort:** small.
@@ -126,7 +157,7 @@ the page's fade moves to CSS, and motion is used only by the cards. **Effort:** 
 | Phase | Covers | Depends on |
 | --- | --- | --- |
 | POK-M4.2 The data layer on TanStack Query, the history saved | L1, L2 | POK-M4.1 |
-| POK-M4.3 The app's own styles; Bootstrap and the icon font gone | L3, L4 | POK-M4.1 |
+| POK-M4.3 Tailwind in place of Bootstrap and SCSS; the icon font gone | L3, L4 | POK-M4.1 |
 | POK-M4.4 Page transitions by the View Transitions API | L5, L8 | POK-M4.3 |
 
 POK-M5.1 (the evolution view's spec) can be written alongside them; POK-M5.2 builds on POK-M4.2 and POK-M4.3.
