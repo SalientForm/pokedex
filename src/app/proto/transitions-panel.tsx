@@ -7,6 +7,8 @@ import {
 } from './transitions';
 import styles from './transitions-panel.module.scss';
 
+const OPEN_KEY = 'proto-transitions-open';
+
 const takes: { mode: TransitionMode; label: string; note: string }[] = [
   { mode: 'today', label: 'Today', note: 'useDelayNavigate: the page leaves, then the next one mounts' },
   { mode: 'vt-page', label: 'View Transitions: page', note: 'the whole page leaves, then the next one arrives' },
@@ -16,10 +18,15 @@ const takes: { mode: TransitionMode; label: string; note: string }[] = [
 /** PROTOTYPE: the switch between the takes, fixed in the corner. */
 export function TransitionsPanel() {
   const s = transitionSettings;
-  const [open, setOpen] = useState(true);
+  // Starts collapsed, so it covers nothing; remembered across the reloads a change makes.
+  const [open, setOpen] = useState(() => localStorage.getItem(OPEN_KEY) === 'true');
+  const toggle = () => {
+    localStorage.setItem(OPEN_KEY, String(!open));
+    setOpen(!open);
+  };
   return (
-    <aside className={styles['panel']} aria-label='Transitions prototype'>
-      <button type='button' className={styles['heading']} onClick={() => setOpen(!open)} aria-expanded={open}>
+    <aside className={`${styles['panel']} ${open ? '' : styles['collapsed']}`} aria-label='Transitions prototype'>
+      <button type='button' className={styles['heading']} onClick={toggle} aria-expanded={open}>
         Transitions prototype {open ? '▾' : '▸'}
       </button>
       {open ? (

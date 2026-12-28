@@ -47,3 +47,12 @@
   margin: 0.4rem 0 0;
   color: #ffcf70;
 }
+
+.collapsed {
+  width: auto;
+  padding: 0.4rem 0.7rem;
+
+  .heading {
+    margin: 0;
+  }
+}
