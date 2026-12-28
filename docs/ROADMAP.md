@@ -85,7 +85,9 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
 - **Goal:** Pages change through React Router's `viewTransition`: the old page leaves, then the new one arrives, with
   only the content above the background moving. `useDelayNavigate` and its exit classes go, settling the audit's D5;
   motion stays for the result cards, and the page's first fade may move to CSS. Decisions L5 and L8 of
-  `docs/specs/2026-12-26-library-direction-design.md`.
+  `docs/specs/2026-12-26-library-direction-design.md`. The owner approved a prototype on 2026-12-28 (`src/app/proto/`,
+  a corner panel that switches between today's exits, the whole page by View Transitions, and its parts in series);
+  this phase builds the chosen take in Tailwind and deletes the prototype and its panel.
 - **Depends on:** POK-M4.3
 - **Spec:** —
 - **Plan:** —
