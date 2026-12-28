@@ -46,7 +46,8 @@ Prefetch the Pokemon's details, image and evolution chain on hover, so opening i
 - **Source:** user
 - **Added:** 2026-12-17
 
-`public/favicon.ico` is still the scaffold's.
+The scaffold's Nx favicon was removed on 2026-12-28; `index.html` points the icon at an empty `data:,` URL until
+there is one of our own, so browsers show their blank default and never request `/favicon.ico`.
 
 ## POK-6 More sources of Pokemon data
 
