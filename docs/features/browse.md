@@ -3,9 +3,9 @@ title: Browse
 status: live
 summary: One page per Pokemon, with its picture and abilities, and a step to the one before and after.
 routes: [/pokemon/detail, '/pokemon/detail/:id']
-sources: ['src/app/pokemon/pokemon.*', 'src/app/pokemon/detail/**', 'src/app/pokemon/state/pokemon/**', 'src/app/common/components/preloaded-image/**', 'src/app/pokedex/state/pokemon-index/**', 'src/app/pokeapi/pokeapi-fetch*', src/app/common/hooks/useDelayNavigate.ts, src/app/common/helpers.ts]
+sources: ['src/app/pokemon/pokemon.*', 'src/app/pokemon/detail/**', 'src/app/pokemon/state/pokemon/**', 'src/app/common/components/preloaded-image/**', 'src/app/pokedex/state/pokemon-index/**', 'src/app/pokeapi/pokeapi-fetch*', src/app/common/hooks/usePageNavigate.ts, src/styles/page-transitions.scss, src/app/common/helpers.ts]
 platformDoc: docs/platform/20-browse.md#what-the-page-shows
-roadmap: [POK-M2.2]
+roadmap: [POK-M2.2, POK-M4.4]
 ---
 
 A page to look at one Pokemon properly, and to leaf through the rest from there.

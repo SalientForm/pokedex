@@ -13,8 +13,6 @@ import type { PokedexDispatch } from '../state/root-store';
 import PokemonDetail from './detail/pokemon-detail';
 import styles from './pokemon.module.scss';
 import { useNavigate, useParams } from 'react-router';
-import { useDelayNavigate } from '../common/hooks/useDelayNavigate';
-import { slowFactor, usesViewTransitions } from '../proto/transitions';
 
 /**
  * The detail page: `/pokemon/detail/:id`, or `/pokemon/detail` for the last viewed Pokemon (#1 before any).
@@ -31,8 +29,6 @@ export function Pokemon() {
   const dispatch = useDispatch<PokedexDispatch>();
   const navigate = useNavigate();
 
-  const [delayNavigationStatus] = useDelayNavigate(225 * slowFactor, 'pokemon', !usesViewTransitions);
-
   useEffect(() => {
     if (!paramIsValid) {
       navigate(`/pokemon/detail/${pokemonId}`, { replace: true });
@@ -47,17 +43,14 @@ export function Pokemon() {
   };
 
   return (
-    <div
-      data-vt-page='pokemon'
-      className={`${styles['container']}` + (delayNavigationStatus === 'pending' ? ` ${styles['exit']}` : ``)}
-    >
+    <div className={styles['container']}>
       <PokemonProvider pokemonId={pokemonId}>
         <PokemonDetail pokemonId={pokemonId} />
       </PokemonProvider>
       <div className='flex-grow-0 d-flex flex-column'>
         <PokedexViewHistory
           onClickViewHistoryItem={onClickViewHistoryItem}
-          vtPart='history-pokemon'
+          pagePart='history-pokemon'
         ></PokedexViewHistory>
       </div>
     </div>

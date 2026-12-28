@@ -6,14 +6,14 @@ import PokemonViewHistoryItem from './item/pokemon-view-history-item';
 
 export function PokedexViewHistory(props: {
   onClickViewHistoryItem: (viewHistoryItem: PokemonViewHistoryEntity) => void;
-  /** PROTOTYPE: the part's name for the view-transition CSS. */
-  vtPart?: string;
+  /** The column's name as a part of its page, for the page transitions (`src/styles/page-transitions.scss`). */
+  pagePart?: string;
 }) {
   const viewHistory$ = useSelector(selectAllPokemonViewHistory);
   const message = viewHistory$.length === 0 ? '(No history available.)' : '';
 
   return (
-    <div className={styles['container']} data-vt-part={props.vtPart}>
+    <div className={styles['container']} data-page-part={props.pagePart}>
       <div className={styles['title']}>View History</div>
       <div className={styles['historyItems']}>
         {viewHistory$.map((i) => (

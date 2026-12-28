@@ -3,7 +3,7 @@ import { Outlet } from 'react-router';
 import { defaultLayoutConfig } from './config/default-layout.config';
 import DefaultLayout from './layout/default-layout';
 
-/** The layout around every page. The content fades in once, on the first load; page exits are useDelayNavigate's. */
+/** The layout around every page. The content fades in once, on the first load; page changes are view transitions (usePageNavigate). */
 export function Root() {
   return (
     <DefaultLayout layoutProps={defaultLayoutConfig}>

@@ -1,0 +1,59 @@
+// Page changes by the View Transitions API (POK-M4.4; decision L5 of docs/specs/2026-12-26-library-direction-design.md).
+// usePageNavigate asks for a transition when a navigation leaves the page. Each part of the old page leaves in turn,
+// then each part of the new page arrives in turn: a part's place in its page's series is its delay.
+@use 'sass:list';
+
+// The document is never captured as a whole: the background and the header stay live and still, and only the named
+// parts on top of them animate.
+html {
+  view-transition-name: none;
+}
+
+@keyframes page-part-out {
+  to {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes page-part-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+$out: 180ms;
+$in: 320ms;
+$step: 80ms;
+$enter-at: 340ms;
+
+// Each page's parts, in the order they move. A name is on one page only, so its rules apply to its old or its new.
+$pokedex-parts: search, results, last-viewed, history-pokedex;
+$pokemon-parts: detail, detail-summary, history-pokemon;
+
+@each $parts in ($pokedex-parts, $pokemon-parts) {
+  @each $part in $parts {
+    $i: list.index($parts, $part) - 1;
+
+    [data-page-part='#{$part}'] {
+      view-transition-name: #{$part};
+    }
+
+    ::view-transition-old(#{$part}) {
+      animation: page-part-out $out ease-in #{$i * $step} both;
+    }
+
+    ::view-transition-new(#{$part}) {
+      animation: page-part-in $in ease-out #{$enter-at + $i * $step} both;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
