@@ -24,7 +24,7 @@ export function PokedexSearch() {
   }, [typedText]);
 
   return (
-    <Card className={styles['container']}>
+    <Card className={styles['container']} data-vt-part='search'>
       <div className={styles['title']}>Search</div>
       <PokedexSearchForm searchText={typedText} onSearchTextChange={(searchText) => setFormData({ searchText })} />
       <PokedexSearchResult searchText={searchedText} />

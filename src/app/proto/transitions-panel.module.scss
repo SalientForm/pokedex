@@ -1,0 +1,49 @@
+.panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1000;
+  width: 19rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.6rem;
+  background: rgba(20, 20, 20, 0.88);
+  color: #f2f2f2;
+  font-size: 0.85rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.35);
+}
+
+.heading {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.option {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.25rem 0;
+  cursor: pointer;
+
+  input {
+    margin-top: 0.2rem;
+  }
+
+  span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: #bdbdbd;
+  }
+}
+
+.warning {
+  margin: 0.4rem 0 0;
+  color: #ffcf70;
+}

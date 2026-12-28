@@ -85,7 +85,7 @@ export function PokemonDetail({ pokemonId }: { pokemonId: number }) {
   const titled = pokemon$ ?? indexItem;
 
   return (
-    <Card className={styles['container']}>
+    <Card className={styles['container']} data-vt-part='detail'>
       <div className={styles['title']}>
         {titled ? `${titled.name} ${formatPokemonNumber(titled.id)}` : 'Pokemon Detail'}
       </div>
@@ -96,7 +96,7 @@ export function PokemonDetail({ pokemonId }: { pokemonId: number }) {
         >
           <i className='bi bi-chevron-left'></i>
         </div>
-        <div className={styles['detail-summary']}>
+        <div className={styles['detail-summary']} data-vt-part='detail-summary'>
           {pokemon$ ? (
             <LoadedDetail pokemon={pokemon$} />
           ) : isError ? (
