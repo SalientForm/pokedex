@@ -30,10 +30,10 @@ The body has a fixed minimum width of 58rem and the page is laid out in columns 
 - **Area:** app
 - **Found:** 2026-12-17
 - **Workaround:** none; the Pokemon themselves are kept, so opening one again is quick.
-- **Fix:** POK-M4.1
+- **Fix:** POK-M4.2
 
-The history is held in memory only, and grows without limit while the page is open. POK-M4.1 decides whether it is
-capped and kept (the audit, D7).
+The history is held in memory only, and grows without limit while the page is open. POK-M4.2 keeps it in the browser,
+the 20 most recent (decided in POK-M4.1).
 
 ## Eight Pokemon have no picture
 

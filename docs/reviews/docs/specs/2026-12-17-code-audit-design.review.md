@@ -1,7 +1,7 @@
 ---
 path: docs/specs/2026-12-17-code-audit-design.md
 kind: spec
-lastModified: 2026-12-19
+lastModified: 2026-12-28
 verdict: done
 tracked: [POK-M2.3, POK-M2.4, POK-M4.1, POK-M6.1, POK-6, POK-7]
 ---

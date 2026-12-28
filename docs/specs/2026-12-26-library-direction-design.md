@@ -1,11 +1,14 @@
 ---
-state: under-review
+state: implemented
+evidence: 'The owner decided L3 (Tailwind) on 2026-12-26 and took the recommendation for the rest on 2026-12-28; the roadmap has POK-M4.2 to POK-M4.4 for them.'
 summary: >
-  Which of the app's libraries to keep and which to replace, decided with the owner: the data layer, the view history,
-  the styling and icons, page exits, search, routing and motion. Each decision has the evidence for it and a
-  recommendation; the ones the owner chooses become phases POK-M4.2 to POK-M4.4.
+  Which of the app's libraries to keep and which to replace, decided with the owner: TanStack Query in place of Redux,
+  the view history saved, Tailwind in place of Bootstrap and SCSS, inline icons, page transitions by the View
+  Transitions API; search, routing and motion kept. The changes are phases POK-M4.2 to POK-M4.4.
 followUps:
-  - The owner decides L1, L2 and L4 to L8 (L3 is decided)
+  - POK-M4.2 TanStack Query and the saved history (L1, L2)
+  - POK-M4.3 Tailwind, and the icon font gone (L3, L4)
+  - POK-M4.4 Page transitions (L5, L8)
 ---
 
 # Library direction
@@ -36,6 +39,17 @@ production mode, with React left out:
 ## Decisions
 
 Each says what is decided, the options, and a recommendation. **Effort** is the size of the phase it would become.
+
+| | Decision | Decided |
+| --- | --- | --- |
+| L1 | TanStack Query replaces Redux Toolkit, RTK Query and react-redux | the recommendation, 2026-12-28 |
+| L2 | The view history in React state, saved in `localStorage`, the 20 most recent | the recommendation, 2026-12-28 |
+| L3 | Tailwind replaces Bootstrap and react-bootstrap; `sass` and every `.scss` file go | the owner's choice, 2026-12-26 |
+| L4 | Two inline SVG chevrons; bootstrap-icons goes | the recommendation, 2026-12-28 |
+| L5 | Page transitions by the View Transitions API; `useDelayNavigate` goes | the recommendation, 2026-12-28 |
+| L6 | The whole index and fuse.js stay | the recommendation, 2026-12-28 |
+| L7 | React Router stays | the recommendation, 2026-12-28 |
+| L8 | motion stays for the result cards; the page's first fade may move to CSS | the recommendation, 2026-12-28 |
 
 ### L1. The data layer: Redux Toolkit and RTK Query, or TanStack Query
 
@@ -152,13 +166,13 @@ It fades the page in once and each result card in once; a CSS animation restarte
 reordered (POK-M2.2). **Recommended: keep it** for the cards. If L5's transitions also cover the first page's fade,
 the page's fade moves to CSS, and motion is used only by the cards. **Effort:** none, or part of L5's phase.
 
-## Phases, if the recommendations are taken
+## Phases
 
 | Phase | Covers | Depends on |
 | --- | --- | --- |
 | POK-M4.2 The data layer on TanStack Query, the history saved | L1, L2 | POK-M4.1 |
 | POK-M4.3 Tailwind in place of Bootstrap and SCSS; the icon font gone | L3, L4 | POK-M4.1 |
-| POK-M4.4 Page transitions by the View Transitions API | L5, L8 | POK-M4.3 |
+| POK-M4.4 Page transitions by the View Transitions API | L5, L8 | POK-M4.3 (the transitions are written in its CSS) |
 
 POK-M5.1 (the evolution view's spec) can be written alongside them; POK-M5.2 builds on POK-M4.2 and POK-M4.3.
 POK-M2.3 and POK-M2.4 then depend on POK-M4.3 instead of on this phase's decision. The sequence becomes POK-M4.2,

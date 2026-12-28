@@ -1,7 +1,7 @@
 ---
 path: docs/ISSUES.md
 kind: documentation
-lastModified: 2026-12-19
+lastModified: 2026-12-28
 verdict: current
 tracked: [POK-M2.3, POK-M2.4, POK-M4.1]
 ---

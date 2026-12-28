@@ -1,7 +1,7 @@
 ---
 path: docs/ARCHITECTURE.md
 kind: documentation
-lastModified: 2026-12-19
+lastModified: 2026-12-28
 verdict: current
 tracked: [POK-M4.1, POK-M6.1]
 ---

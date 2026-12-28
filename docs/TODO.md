@@ -65,7 +65,7 @@ into alternate forms.
 - **Added:** 2026-12-17
 
 The build is 562 kB (185 kB gzip), over Vite's 500 kB warning, with nothing split (audit D12). Revisit after
-POK-M4.1, which may change the largest dependencies.
+POK-M4.2 and POK-M4.3, which remove Redux and Bootstrap, the largest dependencies after React.
 
 ## POK-8 Use the kit's reader for React Router
 

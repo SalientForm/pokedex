@@ -7,7 +7,7 @@ summary: >
   chore/pok-m2-audit; the owner decided each of the others in POK-M2.2, where they became a fix, a roadmap phase or a
   TODO entry.
 followUps:
-  - Library and architecture questions (D5's animations, D7) — POK-M4.1
+  - Library and architecture questions, decided in POK-M4.1 (D7 in POK-M4.2, D5's animations in POK-M4.4)
   - Accessibility (D8) — POK-M2.3
   - Small screens (D10) — POK-M2.4
   - The fan-site footer (D3) — POK-M6.1

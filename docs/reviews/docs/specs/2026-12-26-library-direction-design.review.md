@@ -1,15 +1,15 @@
 ---
 path: docs/specs/2026-12-26-library-direction-design.md
 kind: spec
-lastModified: 2026-12-26
+lastModified: 2026-12-28
 verdict: current
 tracked: [POK-M4.1]
 ---
 
 ## Future content
 
-The owner's decision on each of L1 to L8, and the phases they become.
+None: the decisions are made. Each change is built in its own phase, POK-M4.2 to POK-M4.4, with a spec of its own.
 
 ## Recommendation
 
-Record the decisions, add a roadmap phase for each change chosen, then mark it implemented.
+Implemented. Keep it as the record of why each library was kept or replaced.

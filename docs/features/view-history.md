@@ -4,7 +4,7 @@ status: live
 summary: The Pokemon opened so far, the latest first, each one click away.
 sources: ['src/app/pokedex/view-history/**', 'src/app/pokedex/state/pokemon-view-history/**', 'src/app/pokemon/sprite/sprite-url.ts', src/app/pokedex/pokedex.tsx]
 platformDoc: docs/platform/10-search.md#last-viewed-and-view-history
-roadmap: [POK-M4.1]
+roadmap: [POK-M4.2]
 ---
 
 A trail of where one has been, always at the side of the page.

@@ -1,7 +1,7 @@
 ---
 path: docs/ROADMAP.md
 kind: documentation
-lastModified: 2026-12-26
+lastModified: 2026-12-28
 verdict: current
 ---
 
