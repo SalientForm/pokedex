@@ -48,8 +48,8 @@ its Ref names the roadmap phase that delivers it. Which libraries stay was decid
 | Bootstrap 5.3, react-bootstrap 2 | current | with bootstrap-icons from its package; replaced in POK-M4.3 | src/styles.scss |
 | Sass 1, CSS modules | current | one module per component; removed in POK-M4.3 | |
 | Tailwind 4 | planned | every style, with the theme's colours, font and keyframes; two inline SVG icons | POK-M4.3 |
-| motion 15 | current | the fades; page exits are the app's own hook | src/app/common/hooks/useDelayNavigate.ts |
-| View Transitions API | planned | page changes through React Router's `viewTransition`, in place of the hook | POK-M4.4 |
+| motion 15 | current | the first fade of the page and the fade of each result card | src/app/root.tsx |
+| View Transitions API | current | page changes through React Router's `viewTransition`: the parts leave, then arrive, in series | src/styles/page-transitions.scss |
 | Nunito | current | self-hosted through Fontsource | src/styles.scss |
 
 ### Build and checks
@@ -107,5 +107,4 @@ each live in the roadmap.
 
 - **POK-M4.2 The data layer on TanStack Query, the history saved** — [ROADMAP.md](ROADMAP.md#pok-m42-the-data-layer-on-tanstack-query-the-history-saved)
 - **POK-M4.3 Tailwind in place of Bootstrap and SCSS** — [ROADMAP.md](ROADMAP.md#pok-m43-tailwind-in-place-of-bootstrap-and-scss)
-- **POK-M4.4 Page transitions by the View Transitions API** — [ROADMAP.md](ROADMAP.md#pok-m44-page-transitions-by-the-view-transitions-api)
 - **POK-M6.1 Deployed to GitHub Pages** — [ROADMAP.md](ROADMAP.md#pok-m61-deployed-to-github-pages)

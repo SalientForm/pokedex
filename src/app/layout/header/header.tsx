@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { Button } from 'react-bootstrap';
-import { usePageNavigate } from '../../proto/transitions';
+import { usePageNavigate } from '../../common/hooks/usePageNavigate';
 import type { DefaultLayoutProps, MenuItemConfig } from '../default-layout.model';
 import styles from './header.module.scss';
 

@@ -13,12 +13,11 @@ first three letters).
 
 1. POK-M4.2
 2. POK-M4.3
-3. POK-M4.4
-4. POK-M5.1
-5. POK-M5.2
-6. POK-M2.3
-7. POK-M2.4
-8. POK-M6.1
+3. POK-M5.1
+4. POK-M5.2
+5. POK-M2.3
+6. POK-M2.4
+7. POK-M6.1
 
 ## POK-M2. Audited
 
@@ -72,23 +71,10 @@ Which libraries the app keeps is decided on purpose rather than inherited from 2
 - **Goal:** Tailwind 4 replaces Bootstrap and react-bootstrap, and `sass` and every `.scss` file go. The four
   react-bootstrap components become plain elements, each module's rules become classes on its component, and the
   colours, font and keyframes become theme values. The bootstrap-icons font gives way to two inline SVG chevrons with
-  names. Every page looks as it does now, checked against the current build. Decisions L3 and L4 of
-  `docs/specs/2026-12-26-library-direction-design.md`.
+  names. Every page looks as it does now, checked against the current build. The page transitions, which POK-M4.4
+  wrote in SCSS ahead of this phase, become plain CSS beside the theme, with the parts named by Tailwind classes.
+  Decisions L3 and L4 of `docs/specs/2026-12-26-library-direction-design.md`.
 - **Depends on:** —
-- **Spec:** —
-- **Plan:** —
-
-### POK-M4.4 Page transitions by the View Transitions API
-
-- **Status:** not started
-- **Kind:** migration
-- **Goal:** Pages change through React Router's `viewTransition`: the old page leaves, then the new one arrives, with
-  only the content above the background moving. `useDelayNavigate` and its exit classes go, settling the audit's D5;
-  motion stays for the result cards, and the page's first fade may move to CSS. Decisions L5 and L8 of
-  `docs/specs/2026-12-26-library-direction-design.md`. The owner approved a prototype on 2026-12-28 (`src/app/proto/`,
-  a corner panel that switches between today's exits, the whole page by View Transitions, and its parts in series);
-  this phase builds the chosen take in Tailwind and deletes the prototype and its panel.
-- **Depends on:** POK-M4.3
 - **Spec:** —
 - **Plan:** —
 
@@ -131,7 +117,7 @@ Pokedex is deployed for anyone to use, the same way Elegant Passwords is.
   `pages.yml`. Client-side routes survive a reload on Pages, through a `404.html` fallback or a hash router, decided
   in the spec. A footer says the data comes from PokeAPI and that the app is not affiliated with Nintendo, Game Freak or
   The Pokémon Company (audit D3).
-- **Depends on:** POK-M5.2, POK-M2.3, POK-M2.4, POK-M4.4
+- **Depends on:** POK-M5.2, POK-M2.3, POK-M2.4
 - **Spec:** —
 - **Plan:** —
 
@@ -145,6 +131,7 @@ Pokedex is deployed for anyone to use, the same way Elegant Passwords is.
 | POK-M2.2 | Every audit finding decided with the owner: Nunito and a drawn Poké Ball, the image preloader and exits fixed, search without a request per card, PokeAPI responses kept across reloads | 2026-12-19 | docs/specs/2026-12-17-code-audit-design.md |
 | POK-M3.1 | Workspace Wayfinder installed with all six areas on port 4314 (0.6.0, then 0.7.0), and its conflicts with a repository shaped like Pokedex reported to the kit | 2026-12-26 | docs/specs/2026-12-19-workspace-wayfinder-install-design.md |
 | POK-M4.1 | Library direction decided: TanStack Query, a saved history, Tailwind without SCSS, inline icons and View Transitions; search, routing and motion kept | 2026-12-28 | docs/specs/2026-12-26-library-direction-design.md |
+| POK-M4.4 | Pages change by the View Transitions API, their parts leaving and arriving in series, as the owner chose from the prototype; `useDelayNavigate` and the prototype's panel deleted. Built in SCSS ahead of POK-M4.3 | 2026-12-28 | docs/specs/2026-12-26-library-direction-design.md |
 
 ## Outside the roadmap
 

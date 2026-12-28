@@ -112,7 +112,7 @@ test(
 );
 
 test(
-  'the header links leave the detail page after its exit animation',
+  'the header links leave the detail page and come back to it',
   { tag: ['@feature:search', '@feature:browse'] },
   async ({ page }) => {
     await page.goto('/pokemon/detail/1');
@@ -160,7 +160,7 @@ test('when PokeAPI is down, the app says so and loads on "Try again"', { tag: '@
 });
 
 test(
-  'a second click during the exit animation leaves the page visible',
+  'a second click during a page transition leaves the page visible',
   { tag: '@feature:browse' },
   async ({ page }) => {
     // The opacity the user sees: the product of every ancestor's.
@@ -177,11 +177,63 @@ test(
     await expect(detailTitle(page)).toHaveText('pikachu #0025');
     await page.locator('i.bi-chevron-right').click();
     await expect(detailTitle(page)).toHaveText('eevee #0133');
-    // Search starts the detail page's exit; the history item, clicked before it ends, stays on the detail page.
+    // Search starts a page transition; a history item, clicked before it ends, cuts it short and opens its Pokemon.
+    // The pointer cannot reach the page during a transition, so the second click goes to the element itself.
     await page.getByRole('button', { name: 'Search' }).click();
-    await page.locator('[title="pikachu #0025"]').click();
-    await page.waitForTimeout(800);
+    await page.locator('[title="pikachu #0025"]').first().dispatchEvent('click');
+    await expect(page).toHaveURL(/\/pokemon\/detail\/25$/);
+    await page.waitForTimeout(1200);
     await expect.poll(shownOpacity).toBe(1);
+  }
+);
+
+test(
+  'leaving a page moves its parts in series; previous and next change the page at once',
+  { tag: ['@feature:search', '@feature:browse'] },
+  async ({ page }) => {
+    // Records, for each view transition, the parts it animates and their delays.
+    await page.addInitScript(() => {
+      const transitions: { part: string; delay: number }[][] = [];
+      Object.assign(window, { transitions });
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = ((update: ViewTransitionUpdateCallback) => {
+        const transition = start(update);
+        void transition.ready.then(() => {
+          transitions.push(
+            document
+              .getAnimations()
+              .map((animation) => ({ effect: animation.effect as KeyframeEffect, animation }))
+              .filter(({ effect }) => effect.pseudoElement?.startsWith('::view-transition-'))
+              .map(({ effect }) => ({ part: effect.pseudoElement ?? '', delay: Number(effect.getTiming().delay) }))
+          );
+        });
+        return transition;
+      }) as typeof document.startViewTransition;
+    });
+    const transitions = () =>
+      page.evaluate(() => (window as unknown as { transitions: { part: string; delay: number }[][] }).transitions);
+    const delayOf = (parts: { part: string; delay: number }[], part: string) =>
+      parts.find((p) => p.part === part)?.delay;
+
+    await page.goto('/pokemon/detail/25');
+    await expect(detailTitle(page)).toHaveText('pikachu #0025');
+    await page.locator('i.bi-chevron-right').click();
+    await expect(detailTitle(page)).toHaveText('eevee #0133');
+    expect(await transitions()).toHaveLength(0);
+
+    await page.getByRole('button', { name: 'Search' }).click();
+    await expect.poll(async () => (await transitions()).length).toBe(1);
+    const [parts] = await transitions();
+    // The detail page's parts leave in turn, then the search page's arrive in turn, after them.
+    const outDetail = delayOf(parts, '::view-transition-old(detail)') ?? NaN;
+    const outHistory = delayOf(parts, '::view-transition-old(history-pokemon)') ?? NaN;
+    const inSearch = delayOf(parts, '::view-transition-new(search)') ?? NaN;
+    const inHistory = delayOf(parts, '::view-transition-new(history-pokedex)') ?? NaN;
+    expect(outDetail).toBeLessThan(outHistory);
+    expect(outHistory).toBeLessThan(inSearch);
+    expect(inSearch).toBeLessThan(inHistory);
+    // The page around them is not captured: the background and the header stay live.
+    expect(parts.some((p) => p.part.endsWith('(root)'))).toBe(false);
   }
 );
 

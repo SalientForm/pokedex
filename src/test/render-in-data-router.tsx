@@ -7,7 +7,7 @@ import { rootStore } from '../app/state/root-store';
 
 /**
  * Renders `element` with the app's store inside a data router at `path`, as the app does. A data router is needed by
- * `useBlocker` (through `useDelayNavigate`), which `MemoryRouter` does not provide.
+ * `navigate`'s `viewTransition` option (through `usePageNavigate`), which `MemoryRouter` does not provide.
  */
 export function renderInDataRouter(
   element: ReactElement,

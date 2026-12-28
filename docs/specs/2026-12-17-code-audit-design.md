@@ -114,7 +114,7 @@ Decided by the owner on 2026-12-17 (POK-M2.2), D6 on 2026-12-18. "Recommendation
 | D2 | Draw the ball | Done: `src/assets/poke-ball.svg`, a hand-drawn SVG of about 2 KB that Vite inlines, at the old image's size and place |
 | D3 | Recommendation | POK-M6.1's goal: the footer before going live |
 | D4 | Recommendation | Done: `PreloadedImage` keeps its images in state, with tests; no lint warnings remain |
-| D5 | Recommendation | Done: an exit cut short by another navigation is abandoned and the page shows again, with a smoke test that failed before the fix. The animation approach is part of POK-M4.1 |
+| D5 | Recommendation | Done: an exit cut short by another navigation is abandoned and the page shows again, with a smoke test that failed before the fix. The animation approach is part of POK-M4.1; POK-M4.4 replaced the hook with view transitions on 2026-12-28 |
 | D6 | Options A and C; GraphQL not pursued (2026-12-18) | Done (below) |
 | D7 | Recommendation | POK-M4.1's goal |
 | D8 | Recommendation | POK-M2.3 |

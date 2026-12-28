@@ -148,6 +148,11 @@ parts (the header, the sprite, the detail, the history) each run their own mount
 
 **Effort:** small.
 
+**Built (POK-M4.4, 2026-12-28).** A prototype compared today's exits, the whole page by View Transitions, and its
+parts in series. The owner chose the series: each named part of the old page leaves in turn, then each part of the new
+one arrives in turn (`src/styles/page-transitions.scss`, through `usePageNavigate`). It shipped before POK-M4.3, so its
+rules are SCSS until then.
+
 ### L6. Search: the whole index and fuse.js
 
 PokeAPI has no search, so the app fetches all 1,351 names once and searches them locally. **Recommended: keep both.**

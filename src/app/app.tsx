@@ -5,7 +5,6 @@ import { RouterProvider } from 'react-router/dom';
 import { fetchAllPokemonIndex, selectPokemonIndexState } from './pokedex/state/pokemon-index/pokemon-index.slice';
 import { pokedexRouter } from './routing/root-router-config';
 import type { PokedexDispatch } from './state/root-store';
-import TransitionsPanel from './proto/transitions-panel';
 
 export function App() {
   const dispatch = useDispatch<PokedexDispatch>();
@@ -35,12 +34,7 @@ export function App() {
     );
   }
 
-  return (
-    <>
-      <RouterProvider router={pokedexRouter} />
-      <TransitionsPanel />
-    </>
-  );
+  return <RouterProvider router={pokedexRouter} />;
 }
 
 export default App;
